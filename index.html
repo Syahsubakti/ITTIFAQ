@@ -35,14 +35,14 @@
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
     body {
       margin: 0;
       padding: 0;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg-page);
       color: var(--slate-900);
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
     html.modal-open, body.modal-open { overflow: hidden !important; }
@@ -276,19 +276,22 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 6.5px 14px;
       border-radius: 999px;
       background: rgba(251, 191, 36, 0.16);
       border: 1px solid rgba(253, 224, 71, 0.52);
       color: #fef08a;
       font-size: 11.5px;
       font-weight: 800;
-      letter-spacing: 0.04em;
-      margin-bottom: 18px;
+      letter-spacing: 0.035em;
+      line-height: 1.35;
+      margin-bottom: 16px;
+      max-width: 100%;
     }
     .live-dot {
       width: 8px;
       height: 8px;
+      flex-shrink: 0;
       border-radius: 50%;
       background: #4ade80;
       box-shadow: 0 0 10px #4ade80;
@@ -361,8 +364,107 @@
     }
     .btn-hero-glass:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-2px); }
 
-    /* Kartu Status SPMB Live di Sisi Kanan Hero */
+    /* ================= HERO KEPALA MADRASAH (CUTOUT PNG ELEGAN) ================= */
+    .hero-visual-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+    }
+    .kepsek-hero-stage {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      isolation: isolate;
+    }
+    /* Kubah / Arch Zamrud-Emas di belakang foto transparan Kepsek */
+    .kepsek-arch-bg {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      width: 82%;
+      height: 82%;
+      border-radius: 180px 180px 30px 30px;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(253, 224, 71, 0.34) 0%, rgba(16, 185, 129, 0.22) 48%, rgba(2, 44, 34, 0.56) 100%);
+      border: 1.5px solid rgba(253, 224, 71, 0.52);
+      box-shadow:
+        0 24px 48px -18px rgba(0, 0, 0, 0.48),
+        inset 0 0 36px rgba(253, 224, 71, 0.14);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .kepsek-arch-bg::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 170px 170px 24px 24px;
+      border: 1px dashed rgba(253, 224, 71, 0.32);
+    }
+    .kepsek-photo-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      padding: 0 10px;
+    }
+    .kepsek-photo-img {
+      width: 86%;
+      max-width: 295px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 26px rgba(2, 24, 18, 0.45));
+      -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+    }
+    .kepsek-nameplate {
+      position: relative;
+      z-index: 3;
+      margin-top: -26px;
+      width: 92%;
+      background: rgba(2, 44, 34, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(253, 224, 71, 0.58);
+      border-radius: 18px;
+      padding: 11px 16px;
+      text-align: center;
+      box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.45);
+    }
+    .kepsek-np-role {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #a7f3d0;
+    }
+    .kepsek-np-name {
+      margin-top: 2px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #fde047;
+      letter-spacing: 0.015em;
+    }
+    .kepsek-np-sub {
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(236, 253, 245, 0.88);
+    }
+
+    /* Kartu Status SPMB Live di Hero */
     .hero-spmb-card {
+      width: 100%;
       background: rgba(255, 255, 255, 0.11);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -401,8 +503,10 @@
     }
     .quota-top {
       display: flex;
+      flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
+      gap: 4px 10px;
       margin-bottom: 8px;
     }
     .quota-num { font-size: 26px; font-weight: 900; color: #ffffff; font-variant-numeric: tabular-nums; }
@@ -999,24 +1103,104 @@
     .btn-mr-wa { background: #16a34a; color: #ffffff; }
     .btn-mr-src { background: var(--em-50); color: var(--em-800); border: 1px solid var(--em-100); }
 
-    /* ================= RESPONSIVE ================= */
+    /* ================= SUPER RESPONSIVE (DESKTOP, TABLET, HP POCO) ================= */
     @media (max-width: 960px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 26px; }
-      .highlight-grid { grid-template-columns: repeat(2, 1fr); }
-      .profil-grid { grid-template-columns: 1fr; }
-      .features-grid { grid-template-columns: repeat(2, 1fr); }
-      .guru-grid { grid-template-columns: repeat(2, 1fr); }
-      .news-grid { grid-template-columns: repeat(2, 1fr); }
-      .contact-grid { grid-template-columns: 1fr; }
-      .cta-box { flex-direction: column; align-items: flex-start; padding: 30px 24px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+      .hero-visual-col { order: -1; }
+      .hero-text-col { text-align: center; display: flex; flex-direction: column; align-items: center; }
+      .hero-desc { margin-left: auto; margin-right: auto; }
+      .hero-btns { justify-content: center; width: 100%; }
+      .kepsek-hero-stage { max-width: 280px; }
+      .kepsek-photo-img { max-width: 235px; }
+      .highlight-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .profil-grid { grid-template-columns: 1fr; gap: 18px; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .guru-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .news-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 16px; }
+      .cta-box { flex-direction: column; align-items: flex-start; padding: 28px 22px; }
     }
     @media (max-width: 760px) {
+      .container { padding: 0 15px; }
+      .nav-inner { height: 62px; }
+      .mobile-drawer { top: 62px; }
+      .brand-logo { width: 38px; height: 38px; }
+      .brand-sub { font-size: 8.5px; }
+      .brand-name { font-size: clamp(13px, 3.8vw, 15px); }
       .nav-links, .nav-cta-group { display: none; }
       .btn-hamburger { display: inline-flex; }
-      .hero-section { padding: 98px 0 78px; }
-      .highlight-grid { grid-template-columns: 1fr; }
-      .features-grid { grid-template-columns: 1fr; }
-      section.content-sec { padding: 48px 0; }
+
+      .hero-section { padding: 78px 0 70px; }
+      .live-pill { font-size: 10.5px; padding: 6px 12px; border-radius: 14px; text-align: left; }
+      .hero-title { font-size: clamp(24px, 7vw, 32px); margin-bottom: 10px; }
+      .hero-desc { font-size: 13.5px; line-height: 1.62; margin-bottom: 20px; }
+      .hero-btns { display: grid; grid-template-columns: 1fr; gap: 10px; width: 100%; max-width: 360px; }
+      .btn-hero-gold, .btn-hero-glass { width: 100%; padding: 13px 18px; font-size: 13.5px; }
+
+      .kepsek-hero-stage { max-width: 245px; padding-top: 4px; }
+      .kepsek-photo-img { max-width: 206px; }
+      .kepsek-nameplate { margin-top: -20px; padding: 9px 12px; border-radius: 15px; }
+      .kepsek-np-name { font-size: 14.5px; }
+      .kepsek-np-sub { font-size: 10px; }
+
+      .hero-spmb-card { padding: 18px 16px; border-radius: 22px; margin-top: 6px; }
+      .hsc-title { font-size: 16px; }
+      .quota-num, #heroTerdaftar { font-size: 22px !important; }
+      .hsc-meta-grid { gap: 8px; }
+      .hsc-mini { padding: 9px 10px; }
+      .hsc-mini-val { font-size: 12px; }
+
+      .highlight-section { margin-top: -20px; }
+      .highlight-grid { grid-template-columns: 1fr; gap: 10px; }
+      .hl-card { padding: 14px; border-radius: 16px; }
+
+      section.content-sec { padding: 44px 0; }
+      .sec-header { margin-bottom: 26px; }
+      .sec-title { font-size: clamp(20px, 5.6vw, 26px); }
+      .sec-desc { font-size: 13.5px; }
+
+      .kamad-card { padding: 22px 18px; border-radius: 22px; }
+      .kamad-text { font-size: 13.5px; line-height: 1.7; }
+      .vm-card { padding: 18px 18px 18px 20px; border-radius: 18px; }
+      .vm-visi { font-size: 14.5px; }
+      .vm-list { font-size: 13px; }
+
+      .features-grid { grid-template-columns: 1fr; gap: 12px; }
+      .feat-card { padding: 18px 16px; border-radius: 18px; }
+
+      .guru-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .guru-card { padding: 16px 10px 14px; border-radius: 18px; }
+      .guru-av { width: 64px; height: 64px; margin-bottom: 10px; }
+      .guru-name { font-size: 12.5px; }
+      .guru-role { font-size: 9.5px; padding: 2.5px 7px; }
+      .guru-mapel { font-size: 11px; }
+
+      .news-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .news-card { border-radius: 14px; }
+      .news-body { padding: 10px; }
+      .news-kat { font-size: 8.5px; padding: 3px 7px; }
+      .news-date { font-size: 9.5px; margin-bottom: 4px; }
+      .news-title { font-size: 12px; line-height: 1.32; }
+
+      .cta-box { padding: 24px 18px; border-radius: 22px; }
+      .cta-actions { width: 100%; display: grid; grid-template-columns: 1fr; gap: 9px; }
+      .cta-actions a { width: 100%; }
+
+      .contact-card { padding: 20px 16px; border-radius: 20px; }
+      .c-val { font-size: 13px; }
+      .map-frame, .map-frame iframe { min-height: 240px; border-radius: 20px; }
+
+      .modal-backdrop { padding: 10px; }
+      .mr-body { padding: 16px 16px 20px; }
+      .mr-title { font-size: 17px; }
+      .mr-foot { display: grid; grid-template-columns: 1fr; }
+      .btn-mr { justify-content: center; }
+    }
+    @media (max-width: 380px) {
+      .container { padding: 0 12px; }
+      .kepsek-hero-stage { max-width: 215px; }
+      .kepsek-photo-img { max-width: 180px; }
+      .hsc-meta-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1080,7 +1264,7 @@
     <div class="hero-glow"></div>
 
     <div class="container hero-grid">
-      <div>
+      <div class="hero-text-col">
         <div class="live-pill">
           <span class="live-dot"></span>
           <span id="heroLivePillTxt">SPMB / PMBM TA 2027/2028 DIBUKA • KUOTA 40 MURID</span>
@@ -1100,41 +1284,61 @@
             <span>Cek Status Pendaftaran</span>
           </a>
         </div>
+
+        <!-- Kartu Ringkas Kuota SPMB Live -->
+        <aside class="hero-spmb-card" style="margin-top:22px;text-align:left;">
+          <div class="hsc-head">
+            <div>
+              <h2 class="hsc-title">Penerimaan Murid Baru</h2>
+              <p class="hsc-sub" id="heroTaLabel">SPMB / PMBM Kelas VII • TA 2027/2028</p>
+            </div>
+            <span class="hsc-badge" id="heroStatusBadge">Dibuka</span>
+          </div>
+
+          <div class="quota-panel">
+            <div class="quota-top">
+              <div class="quota-num"><span id="heroTerdaftar" style="font-size:26px;color:#fff;">0</span> <span>/ <b id="heroKuotaMax">40</b> Kursi</span></div>
+              <div class="quota-rem" id="heroSisaTxt">Sisa 40 Kursi</div>
+            </div>
+            <div class="quota-track"><div class="quota-fill" id="heroQuotaFill"></div></div>
+          </div>
+
+          <div class="hsc-meta-grid">
+            <div class="hsc-mini">
+              <div class="hsc-mini-lbl">Pendaftaran</div>
+              <div class="hsc-mini-val" id="heroGelombang">Gelombang I</div>
+            </div>
+            <div class="hsc-mini">
+              <div class="hsc-mini-lbl">Bukti Daftar</div>
+              <div class="hsc-mini-val">PDF + QR Otomatis</div>
+            </div>
+          </div>
+
+          <a href="spmb.html" class="btn-card-full">
+            <span>Buka Portal SPMB Lengkap &rarr;</span>
+          </a>
+        </aside>
       </div>
 
-      <!-- Kartu Ringkas Kuota SPMB Live -->
-      <aside class="hero-spmb-card">
-        <div class="hsc-head">
-          <div>
-            <h2 class="hsc-title">Penerimaan Murid Baru</h2>
-            <p class="hsc-sub" id="heroTaLabel">SPMB / PMBM Kelas VII • TA 2027/2028</p>
+      <!-- Showcase Foto Transparan Kepala Madrasah di Bagian Awal -->
+      <div class="hero-visual-col">
+        <div class="kepsek-hero-stage">
+          <div class="kepsek-arch-bg" aria-hidden="true"></div>
+          <div class="kepsek-photo-wrap">
+            <img
+              class="kepsek-photo-img"
+              src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiAfER8rLJLZ6FZQA7MY5Lu3E-_APwtjR5sGEFUJHDaI6a0LnC8i7yizWLpeHo3hS7-85MFMgVXfff8sALqzMRXpVuV3PfW3pPkQMI9K5QK4a7Kv7JMNzayaGaOuHzjg5ShgpKd-HaqFVcxD3tSH3lWFOUEP0Oz1WQpAWWJaC8oeSOR5ErzVUIlPfKQvS_i/s2375/1000114534.png"
+              alt="Kepala Madrasah TUMIRAH, S.Pd."
+              referrerpolicy="no-referrer"
+            />
           </div>
-          <span class="hsc-badge" id="heroStatusBadge">Dibuka</span>
-        </div>
-
-        <div class="quota-panel">
-          <div class="quota-top">
-            <div class="quota-num"><span id="heroTerdaftar" style="font-size:26px;color:#fff;">0</span> <span>/ <b id="heroKuotaMax">40</b> Kursi</span></div>
-            <div class="quota-rem" id="heroSisaTxt">Sisa 40 Kursi</div>
-          </div>
-          <div class="quota-track"><div class="quota-fill" id="heroQuotaFill"></div></div>
-        </div>
-
-        <div class="hsc-meta-grid">
-          <div class="hsc-mini">
-            <div class="hsc-mini-lbl">Pendaftaran</div>
-            <div class="hsc-mini-val" id="heroGelombang">Gelombang I</div>
-          </div>
-          <div class="hsc-mini">
-            <div class="hsc-mini-lbl">Bukti Daftar</div>
-            <div class="hsc-mini-val">PDF + QR Otomatis</div>
+          <div class="kepsek-nameplate">
+            <div class="kepsek-np-role">Kepala Madrasah</div>
+            <div class="kepsek-np-name">TUMIRAH, S.Pd.</div>
+            <div class="kepsek-np-sub">MTs Ittifaq Pinggir • Kab. Bengkalis</div>
           </div>
         </div>
-
-        <a href="spmb.html" class="btn-card-full">
-          <span>Buka Portal SPMB Lengkap &rarr;</span>
-        </a>
-      </aside>
+      </div>
     </div>
 
     <svg class="hero-wave-bottom" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -1205,7 +1409,7 @@
           </div>
           <div class="kamad-profile">
             <div class="kamad-avatar">
-              <div class="kamad-avatar-in" id="avatarKamad">TM</div>
+              <div class="kamad-avatar-in" id="avatarKamad"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiAfER8rLJLZ6FZQA7MY5Lu3E-_APwtjR5sGEFUJHDaI6a0LnC8i7yizWLpeHo3hS7-85MFMgVXfff8sALqzMRXpVuV3PfW3pPkQMI9K5QK4a7Kv7JMNzayaGaOuHzjg5ShgpKd-HaqFVcxD3tSH3lWFOUEP0Oz1WQpAWWJaC8oeSOR5ErzVUIlPfKQvS_i/s2375/1000114534.png" alt="TUMIRAH, S.Pd." referrerpolicy="no-referrer" /></div>
             </div>
             <div>
               <div class="kamad-name">TUMIRAH, S.Pd.</div>
@@ -1469,7 +1673,7 @@
     }
 
     const GURU_FALLBACK = [
-      { nama: 'TUMIRAH, S.Pd.',      jabatan: 'Kepala Madrasah',       mapel: "Al-Qur'an Hadis", foto: '' },
+      { nama: 'TUMIRAH, S.Pd.',      jabatan: 'Kepala Madrasah',       mapel: "Al-Qur'an Hadis", foto: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiAfER8rLJLZ6FZQA7MY5Lu3E-_APwtjR5sGEFUJHDaI6a0LnC8i7yizWLpeHo3hS7-85MFMgVXfff8sALqzMRXpVuV3PfW3pPkQMI9K5QK4a7Kv7JMNzayaGaOuHzjg5ShgpKd-HaqFVcxD3tSH3lWFOUEP0Oz1WQpAWWJaC8oeSOR5ErzVUIlPfKQvS_i/s2375/1000114534.png' },
       { nama: 'Syah Subakti, S.Si.', jabatan: 'Wali Kelas 8A & Operator', mapel: 'Ilmu Pengetahuan Alam (IPA)', foto: '' },
       { nama: 'Putri Amanda, S.E.',  jabatan: 'Wali Kelas',            mapel: 'Ilmu Pengetahuan Sosial (IPS)', foto: '' },
       { nama: 'Romawan, S.A.P.',     jabatan: 'Pendidik',              mapel: 'PPKn', foto: '' }
@@ -1506,6 +1710,8 @@
       const src = (Array.isArray(list) && list.length) ? list : GURU_FALLBACK;
 
       // Perbarui avatar Kepala Madrasah bila ditemukan foto di Data_Guru
+      const FOTO_KEPSEK_RESMI = 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiAfER8rLJLZ6FZQA7MY5Lu3E-_APwtjR5sGEFUJHDaI6a0LnC8i7yizWLpeHo3hS7-85MFMgVXfff8sALqzMRXpVuV3PfW3pPkQMI9K5QK4a7Kv7JMNzayaGaOuHzjg5ShgpKd-HaqFVcxD3tSH3lWFOUEP0Oz1WQpAWWJaC8oeSOR5ErzVUIlPfKQvS_i/s2375/1000114534.png';
+      src.forEach(function(g) { if (/kepala|kamad|tumirah/i.test((g.jabatan || '') + ' ' + (g.nama || '')) && !g.foto) g.foto = FOTO_KEPSEK_RESMI; });
       const kamad = src.find(function(g) { return /kepala|kamad|tumirah/i.test(g.jabatan + ' ' + g.nama); });
       if (kamad && kamad.foto) {
         const avK = document.getElementById('avatarKamad');
