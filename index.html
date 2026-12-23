@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#022c22" />
+  <meta name="description" content="Website Resmi MTs Ittifaq Pinggir, Kabupaten Bengkalis, Riau. Lembaga Pendidikan Islam di bawah Kementerian Agama RI dengan Ekosistem Digital Terpadu & SPMB / PMBM." />
+  <title>MTs ITTIFAQ PINGGIR — Website Resmi Madrasah</title>
+  <link rel="icon" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiinZgP26QrDO8D4RLHCVqPZlmdYjYqT5RfQgqvO1L5mX-RimWy_XLw1GHe07yy-rgVh7qYvClEydC1F7OE6XYD0dXHAvwKhH8goaTcLi19zQZXxWUqIdBbc3VPXABsNOQGnCKkrlMw8Hu-aks8W9I5x6NmHx5-jY5SCx_h_16M5CCtsR_r0lClbcL3Dwe4/w214-h214/Logo%20Ittifaq.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --em-950: #022c22;
+      --em-900: #064e3b;
+      --em-800: #065f46;
+      --em-700: #047857;
+      --em-600: #059669;
+      --em-500: #10b981;
+      --em-100: #d1fae5;
+      --em-50:  #ecfdf5;
+      --teal-600: #0d9488;
+      --gold-300: #fde047;
+      --gold-400: #fbbf24;
+      --gold-500: #f59e0b;
+      --gold-600: #d97706;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg-page: #f5f9f7;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
+      color: var(--slate-900);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    html.modal-open, body.modal-open { overflow: hidden !important; }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================= 1. STICKY NAVBAR ================= */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: rgba(2, 44, 34, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.24);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .navbar.scrolled {
+      background: rgba(2, 44, 34, 0.96);
+      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.35);
+    }
+    .nav-inner {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: #ffffff;
+      min-width: 0;
+    }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid var(--gold-300);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.26);
+      overflow: hidden;
+    }
+    .brand-logo img { width: 84%; height: 84%; object-fit: contain; }
+    .brand-sub {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #fef08a;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .brand-name {
+      font-size: 15px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.015em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(236, 253, 245, 0.88);
+      font-size: 13px;
+      font-weight: 700;
+      transition: color 0.18s ease;
+    }
+    .nav-links a:hover { color: var(--gold-300); }
+
+    .nav-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-nav-portal {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+    .btn-nav-portal:hover { background: rgba(255, 255, 255, 0.2); }
+    .btn-nav-spmb {
+      padding: 9.5px 15px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+      color: #022c22;
+      font-size: 12px;
+      font-weight: 900;
+      text-decoration: none;
+      box-shadow: 0 6px 16px -4px rgba(245, 158, 11, 0.55);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-nav-spmb:hover { filter: brightness(1.06); }
+    .btn-nav-spmb:active, .btn-nav-portal:active { transform: scale(0.96); }
+
+    .btn-hamburger {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(253, 224, 71, 0.4);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fde047;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 70px;
+      left: 0;
+      right: 0;
+      z-index: 58;
+      background: linear-gradient(180deg, #022c22 0%, #064e3b 100%);
+      border-bottom: 1.5px solid rgba(251, 191, 36, 0.45);
+      padding: 14px 20px 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+    .mobile-drawer.open { display: block; animation: dropDown 0.22s ease; }
+    @keyframes dropDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .mobile-nav-list a {
+      padding: 11px 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #ecfdf5;
+      font-size: 14px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .mobile-nav-list a:active { background: rgba(251, 191, 36, 0.16); color: #fde047; }
+    .mobile-cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mobile-cta-row a { text-align: center; padding: 12px 10px; }
+
+    /* ================= 2. HERO SECTION ================= */
+    .hero-section {
+      position: relative;
+      padding: 114px 0 92px;
+      background: linear-gradient(135deg, #022c22 0%, #064e3b 42%, #065f46 76%, #0d9488 100%);
+      color: #ffffff;
+      overflow: hidden;
+    }
+    .hero-bg-mosque {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+    .hero-motif {
+      position: absolute;
+      inset: 0;
+      opacity: 0.08;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23fde047' stroke-width='1.1'%3E%3Cpath d='M36 4L45 27L68 36L45 45L36 68L27 45L4 36L27 27Z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 72px 72px;
+    }
+    .hero-glow {
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(253, 224, 71, 0.24) 0%, rgba(16, 185, 129, 0.08) 50%, transparent 72%);
+      pointer-events: none;
+    }
+    .hero-wave-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 62px;
+      display: block;
+      z-index: 3;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: 1.2fr 0.85fr;
+      align-items: center;
+      gap: 38px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(253, 224, 71, 0.52);
+      color: #fef08a;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 10px #4ade80;
+      animation: pulseLive 1.8s infinite;
+    }
+    @keyframes pulseLive {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.76); }
+    }
+
+    .hero-title {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4.4vw, 46px);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+    }
+    .hero-title .gold-txt {
+      background: linear-gradient(90deg, #fef08a 0%, #fbbf24 55%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-desc {
+      margin: 0 0 26px;
+      font-size: 15px;
+      line-height: 1.68;
+      color: rgba(236, 253, 245, 0.9);
+      max-width: 560px;
+      font-weight: 500;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-hero-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+      color: #022c22;
+      font-size: 14px;
+      font-weight: 900;
+      text-decoration: none;
+      box-shadow: 0 14px 28px -8px rgba(245, 158, 11, 0.58);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .btn-hero-gold:hover { filter: brightness(1.06); transform: translateY(-2px); }
+    .btn-hero-glass {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1.5px solid rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(10px);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+    .btn-hero-glass:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-2px); }
+
+    /* Kartu Status SPMB Live di Sisi Kanan Hero */
+    .hero-spmb-card {
+      background: rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(253, 224, 71, 0.42);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.4);
+    }
+    .hsc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .hsc-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(74, 222, 128, 0.2);
+      border: 1px solid rgba(74, 222, 128, 0.5);
+      color: #bbf7d0;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .hsc-title { margin: 0 0 4px; font-size: 18px; font-weight: 900; color: #fde047; }
+    .hsc-sub { margin: 0; font-size: 12px; color: #d1fae5; font-weight: 600; }
+
+    .quota-panel {
+      background: rgba(2, 44, 34, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 15px 16px;
+      margin: 16px 0;
+    }
+    .quota-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .quota-num { font-size: 26px; font-weight: 900; color: #ffffff; font-variant-numeric: tabular-nums; }
+    .quota-num span { font-size: 13px; font-weight: 700; color: #a7f3d0; }
+    .quota-rem { font-size: 11.5px; font-weight: 800; color: #fde047; }
+    .quota-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .quota-fill {
+      height: 100%;
+      width: 12%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #34d399 0%, #fde047 100%);
+      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hsc-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .hsc-mini {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .hsc-mini-lbl { font-size: 10px; font-weight: 700; color: #a7f3d0; text-transform: uppercase; letter-spacing: 0.05em; }
+    .hsc-mini-val { font-size: 13px; font-weight: 800; color: #ffffff; margin-top: 2px; }
+
+    .btn-card-full {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 12px;
+      border-radius: 13px;
+      background: #ffffff;
+      color: #022c22;
+      font-size: 13px;
+      font-weight: 900;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-card-full:hover { background: #fef9c3; }
+
+    /* ================= 3. HIGHLIGHT STRIP ================= */
+    .highlight-section {
+      position: relative;
+      z-index: 5;
+      margin-top: -22px;
+      margin-bottom: 24px;
+    }
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .hl-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 18px 16px;
+      border: 1px solid #d1e7dd;
+      box-shadow: 0 14px 30px -16px rgba(2, 44, 34, 0.18);
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hl-card:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -14px rgba(2, 44, 34, 0.24); }
+    .hl-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #065f46, #0d9488);
+      color: #fde047;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .hl-title { margin: 0 0 3px; font-size: 14px; font-weight: 800; color: var(--em-950); }
+    .hl-sub { margin: 0; font-size: 12px; color: var(--slate-600); line-height: 1.45; font-weight: 500; }
+
+    /* ================= GENERIC SECTION STYLES ================= */
+    section.content-sec { padding: 64px 0; }
+    section.content-sec.alt-bg { background: #ffffff; border-top: 1px solid #e2eee8; border-bottom: 1px solid #e2eee8; }
+    .sec-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+    .sec-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--em-50);
+      border: 1px solid var(--em-100);
+      color: var(--em-800);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .sec-kicker::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-500);
+    }
+    .sec-title {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 900;
+      color: var(--em-950);
+      letter-spacing: -0.02em;
+      line-height: 1.22;
+    }
+    .sec-desc {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--slate-600);
+      line-height: 1.65;
+      font-weight: 500;
+    }
+
+    /* ================= 4. SAMBUTAN KAMAD & VISI MISI ================= */
+    .profil-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .kamad-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, #022c22 0%, #065f46 72%, #0d9488 100%);
+      color: #ffffff;
+      border-radius: 26px;
+      padding: 30px 28px;
+      border: 1.5px solid rgba(251, 191, 36, 0.5);
+      box-shadow: 0 20px 42px -18px rgba(2, 44, 34, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .kamad-quote-mark {
+      font-size: 54px;
+      line-height: 0.8;
+      color: rgba(253, 224, 71, 0.35);
+      font-family: Georgia, serif;
+      margin-bottom: 10px;
+    }
+    .kamad-text {
+      margin: 0 0 22px;
+      font-size: 14.5px;
+      line-height: 1.78;
+      color: rgba(236, 253, 245, 0.94);
+      font-weight: 500;
+    }
+    .kamad-profile {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(253, 224, 71, 0.25);
+    }
+    .kamad-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fde047, #d97706);
+      padding: 2.5px;
+      flex-shrink: 0;
+    }
+    .kamad-avatar-in {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #022c22;
+      color: #fde047;
+      font-size: 18px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .kamad-avatar-in img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .kamad-name { font-size: 16px; font-weight: 900; color: #fde047; }
+    .kamad-role { font-size: 12px; font-weight: 600; color: #d1fae5; margin-top: 2px; }
+
+    .visimisi-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .vm-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 22px 24px;
+      border: 1px solid #d1e7dd;
+      box-shadow: 0 12px 26px -16px rgba(2, 44, 34, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+    .vm-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: linear-gradient(180deg, #fbbf24 0%, #059669 60%, #0d9488 100%);
+    }
+    .vm-label {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--em-700);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .vm-visi {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--em-950);
+      line-height: 1.5;
+    }
+    .vm-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--slate-700);
+      line-height: 1.7;
+      font-weight: 500;
+    }
+    .vm-list li { margin-bottom: 6px; }
+    .vm-list li:last-child { margin-bottom: 0; }
+
+    /* ================= 5. KEUNGGULAN & EKOSISTEM DIGITAL ================= */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .feat-card {
+      background: #f8fbf9;
+      border: 1px solid #d7ebe2;
+      border-radius: 22px;
+      padding: 24px 22px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .feat-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--em-500);
+      background: #ffffff;
+      box-shadow: 0 18px 34px -16px rgba(6, 95, 70, 0.2);
+    }
+    .feat-ico {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 18px -6px rgba(6, 95, 70, 0.35);
+    }
+    .fi-em    { background: linear-gradient(145deg, #10b981, #047857); }
+    .fi-teal  { background: linear-gradient(145deg, #2dd4bf, #0f766e); }
+    .fi-gold  { background: linear-gradient(145deg, #fbbf24, #d97706); }
+    .fi-blue  { background: linear-gradient(145deg, #38bdf8, #1d4ed8); }
+    .fi-deep  { background: linear-gradient(145deg, #065f46, #022c22); color: #fde047; }
+    .fi-rose  { background: linear-gradient(145deg, #fb7185, #be123c); }
+    .feat-card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; color: var(--em-950); }
+    .feat-card p { margin: 0; font-size: 13.5px; color: var(--slate-600); line-height: 1.62; font-weight: 500; }
+
+    /* ================= 6. MAJELIS GURU ================= */
+    .guru-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .guru-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 22px 16px 20px;
+      text-align: center;
+      border: 1px solid #d7ebe2;
+      box-shadow: 0 10px 24px -16px rgba(2, 44, 34, 0.16);
+      transition: transform 0.2s ease;
+    }
+    .guru-card:hover { transform: translateY(-4px); border-color: var(--gold-400); }
+    .guru-av {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #fbbf24 0%, #059669 65%, #0d9488 100%);
+    }
+    .guru-av-in {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2.5px solid #ffffff;
+      background: linear-gradient(145deg, #065f46, #022c22);
+      color: #fde047;
+      font-size: 20px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .guru-av-in img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .guru-name { margin: 0 0 4px; font-size: 14px; font-weight: 800; color: var(--em-950); line-height: 1.3; }
+    .guru-role {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--em-50);
+      border: 1px solid var(--em-100);
+      color: var(--em-800);
+      font-size: 10.5px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .guru-mapel { margin: 0; font-size: 12px; color: var(--slate-500); font-weight: 600; line-height: 1.4; }
+
+    /* ================= 7. BERITA MADRASAH ================= */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .news-card {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #d1e7dd;
+      background: linear-gradient(145deg, #064e3b, #022c22);
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      font-family: inherit;
+      box-shadow: 0 14px 26px -14px rgba(2, 44, 34, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .news-card:hover { transform: translateY(-4px); box-shadow: 0 20px 34px -14px rgba(2, 44, 34, 0.48); }
+    .news-card img.nc-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 32%;
+      transition: transform 0.4s ease;
+    }
+    .news-card:hover img.nc-bg { transform: scale(1.05); }
+    .news-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(2, 24, 18, 0.08) 25%, rgba(2, 24, 18, 0.6) 62%, rgba(2, 20, 16, 0.96) 100%);
+      z-index: 1;
+    }
+    .news-body {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .news-kat {
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #022c22;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .news-date { font-size: 11px; font-weight: 700; color: #a7f3d0; margin-bottom: 6px; }
+    .news-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .news-skel {
+      aspect-ratio: 4 / 5;
+      border-radius: 18px;
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.3s infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* ================= 8. CTA BANNER SPMB ================= */
+    .cta-box {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      padding: 42px 34px;
+      background: linear-gradient(130deg, #022c22 0%, #065f46 58%, #0d9488 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 24px 48px -18px rgba(2, 44, 34, 0.45);
+    }
+    .cta-box h2 { margin: 0 0 8px; font-size: clamp(21px, 3vw, 29px); font-weight: 900; color: #fde047; }
+    .cta-box p { margin: 0; font-size: 14.5px; color: #d1fae5; max-width: 580px; line-height: 1.6; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; flex-shrink: 0; }
+
+    /* ================= 9. KONTAK & FOOTER ================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .contact-card {
+      background: #ffffff;
+      border: 1px solid #d7ebe2;
+      border-radius: 24px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .c-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .c-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--em-50);
+      color: var(--em-800);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .c-lbl { font-size: 11px; font-weight: 800; color: var(--slate-500); text-transform: uppercase; letter-spacing: 0.06em; }
+    .c-val { font-size: 14px; font-weight: 700; color: var(--slate-900); margin-top: 2px; line-height: 1.45; }
+
+    .map-frame {
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid #d7ebe2;
+      min-height: 290px;
+      background: #e2e8f0;
+    }
+    .map-frame iframe { width: 100%; height: 100%; min-height: 290px; border: 0; display: block; }
+
+    footer.site-footer {
+      background: #022c22;
+      color: #d1fae5;
+      padding: 34px 0 26px;
+      border-top: 3px solid var(--gold-400);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .footer-links a {
+      color: #a7f3d0;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .footer-links a:hover { color: var(--gold-300); }
+    .footer-copy {
+      width: 100%;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: rgba(209, 250, 229, 0.72);
+    }
+
+    /* ================= MODAL BACA BERITA ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 24, 18, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88dvh;
+      background: #ffffff;
+      border-radius: 24px;
+      overflow-y: auto;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
+    }
+    .mr-hero {
+      position: relative;
+      background: linear-gradient(135deg, #022c22, #065f46);
+      max-height: 360px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mr-hero img { width: 100%; max-height: 360px; object-fit: contain; display: block; }
+    .mr-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(2, 44, 34, 0.72);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mr-body { padding: 22px 24px 24px; }
+    .mr-title { margin: 8px 0 14px; font-size: 20px; font-weight: 900; color: var(--em-950); line-height: 1.35; }
+    .mr-content { font-size: 14px; line-height: 1.78; color: var(--slate-700); }
+    .mr-content img { max-width: 100% !important; height: auto !important; border-radius: 12px; margin: 12px auto; display: block; }
+    .mr-foot {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--slate-200);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-mr {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-mr-wa { background: #16a34a; color: #ffffff; }
+    .btn-mr-src { background: var(--em-50); color: var(--em-800); border: 1px solid var(--em-100); }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 26px; }
+      .highlight-grid { grid-template-columns: repeat(2, 1fr); }
+      .profil-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .guru-grid { grid-template-columns: repeat(2, 1fr); }
+      .news-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; }
+      .cta-box { flex-direction: column; align-items: flex-start; padding: 30px 24px; }
+    }
+    @media (max-width: 760px) {
+      .nav-links, .nav-cta-group { display: none; }
+      .btn-hamburger { display: inline-flex; }
+      .hero-section { padding: 98px 0 78px; }
+      .highlight-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      section.content-sec { padding: 48px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= 1. STICKY NAVBAR ================= -->
+  <nav class="navbar" id="mainNavbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand-link">
+        <div class="brand-logo">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiinZgP26QrDO8D4RLHCVqPZlmdYjYqT5RfQgqvO1L5mX-RimWy_XLw1GHe07yy-rgVh7qYvClEydC1F7OE6XYD0dXHAvwKhH8goaTcLi19zQZXxWUqIdBbc3VPXABsNOQGnCKkrlMw8Hu-aks8W9I5x6NmHx5-jY5SCx_h_16M5CCtsR_r0lClbcL3Dwe4/w214-h214/Logo%20Ittifaq.png" alt="Logo MTs Ittifaq Pinggir" />
+        </div>
+        <div>
+          <div class="brand-sub">Kementerian Agama RI</div>
+          <div class="brand-name">MTs ITTIFAQ PINGGIR</div>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#profil">Profil</a></li>
+        <li><a href="#keunggulan">Program</a></li>
+        <li><a href="#guru">Majelis Guru</a></li>
+        <li><a href="#berita">Berita</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+
+      <div class="nav-cta-group">
+        <a href="https://syahsubakti.github.io/portal-terpadu-mts-ittifaq/" target="_blank" rel="noopener noreferrer" class="btn-nav-portal">Masuk Portal</a>
+        <a href="spmb.html" class="btn-nav-spmb">Daftar SPMB</a>
+      </div>
+
+      <button type="button" class="btn-hamburger" id="btnMenuMobile" onclick="toggleMobileMenu_()" aria-label="Buka Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-nav-list">
+      <a href="#beranda" onclick="tutupMobileMenu_()">Beranda</a>
+      <a href="#profil" onclick="tutupMobileMenu_()">Profil &amp; Visi Misi</a>
+      <a href="#keunggulan" onclick="tutupMobileMenu_()">Program &amp; Ekosistem Digital</a>
+      <a href="#guru" onclick="tutupMobileMenu_()">Majelis Guru</a>
+      <a href="#berita" onclick="tutupMobileMenu_()">Berita Madrasah</a>
+      <a href="#kontak" onclick="tutupMobileMenu_()">Lokasi &amp; Kontak</a>
+    </div>
+    <div class="mobile-cta-row">
+      <a href="https://syahsubakti.github.io/portal-terpadu-mts-ittifaq/" target="_blank" rel="noopener noreferrer" class="btn-nav-portal">Masuk Portal</a>
+      <a href="spmb.html" class="btn-nav-spmb">Daftar SPMB</a>
+    </div>
+  </div>
+
+  <!-- ================= 2. HERO SECTION ================= -->
+  <header class="hero-section" id="beranda">
+    <img class="hero-bg-mosque" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhvsanKnr1FRAmKoyTf3sHFcqo-ywiqbx3RScwFIGG2LWrwFsAqPEMdi43ApqQEZeEVVEB3TaeJ446LAljudRvVIVS962kh4dxJpZrxwW5wvVxksn0XC3p6gu5C4S9OxIt_Wxoi_8ycHjTTLbJUN4uiSb9KRAetaSDsivYOsU3OZIWFPXE4lKPaXVKxYaF0/s2720/Gemini_Generated_Image_nsi0aknsi0aknsi0%20(2)-200kb.jpg" alt="" />
+    <div class="hero-motif"></div>
+    <div class="hero-glow"></div>
+
+    <div class="container hero-grid">
+      <div>
+        <div class="live-pill">
+          <span class="live-dot"></span>
+          <span id="heroLivePillTxt">SPMB / PMBM TA 2027/2028 DIBUKA • KUOTA 40 MURID</span>
+        </div>
+        <h1 class="hero-title">
+          Mencetak Generasi <span class="gold-txt">Qur'ani, Cerdas,</span> dan Berakhlak Mulia
+        </h1>
+        <p class="hero-desc">
+          Madrasah Tsanawiyah Ittifaq Pinggir memadukan pembinaan nilai-nilai keislaman yang kokoh dengan sistem pendidikan modern, transparan, dan terintegrasi digital di Kecamatan Pinggir, Kabupaten Bengkalis.
+        </p>
+        <div class="hero-btns">
+          <a href="spmb.html#daftar" class="btn-hero-gold">
+            <span>Daftar Murid Baru</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+          </a>
+          <a href="spmb.html#cek-status" class="btn-hero-glass">
+            <span>Cek Status Pendaftaran</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Kartu Ringkas Kuota SPMB Live -->
+      <aside class="hero-spmb-card">
+        <div class="hsc-head">
+          <div>
+            <h2 class="hsc-title">Penerimaan Murid Baru</h2>
+            <p class="hsc-sub" id="heroTaLabel">SPMB / PMBM Kelas VII • TA 2027/2028</p>
+          </div>
+          <span class="hsc-badge" id="heroStatusBadge">Dibuka</span>
+        </div>
+
+        <div class="quota-panel">
+          <div class="quota-top">
+            <div class="quota-num"><span id="heroTerdaftar" style="font-size:26px;color:#fff;">0</span> <span>/ <b id="heroKuotaMax">40</b> Kursi</span></div>
+            <div class="quota-rem" id="heroSisaTxt">Sisa 40 Kursi</div>
+          </div>
+          <div class="quota-track"><div class="quota-fill" id="heroQuotaFill"></div></div>
+        </div>
+
+        <div class="hsc-meta-grid">
+          <div class="hsc-mini">
+            <div class="hsc-mini-lbl">Pendaftaran</div>
+            <div class="hsc-mini-val" id="heroGelombang">Gelombang I</div>
+          </div>
+          <div class="hsc-mini">
+            <div class="hsc-mini-lbl">Bukti Daftar</div>
+            <div class="hsc-mini-val">PDF + QR Otomatis</div>
+          </div>
+        </div>
+
+        <a href="spmb.html" class="btn-card-full">
+          <span>Buka Portal SPMB Lengkap &rarr;</span>
+        </a>
+      </aside>
+    </div>
+
+    <svg class="hero-wave-bottom" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,36 C320,92 680,-12 1080,44 C1240,66 1360,54 1440,34 L1440,80 L0,80 Z" fill="#f5f9f7"/>
+    </svg>
+  </header>
+
+  <!-- ================= 3. HIGHLIGHT STRIP ================= -->
+  <section class="highlight-section">
+    <div class="container highlight-grid">
+      <div class="hl-card">
+        <div class="hl-ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3L2 8l10 5 10-5-10-5z"/><path d="M6 10.5V16c0 1.8 2.7 3.2 6 3.2s6-1.4 6-3.2v-5.5"/></svg>
+        </div>
+        <div>
+          <h3 class="hl-title">Resmi Kemenag RI</h3>
+          <p class="hl-sub">Kurikulum Merdeka terpadu dengan penguatan pendidikan agama Islam.</p>
+        </div>
+      </div>
+      <div class="hl-card">
+        <div class="hl-ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M8 20h8M12 18v2"/></svg>
+        </div>
+        <div>
+          <h3 class="hl-title">Madrasah Digital</h3>
+          <p class="hl-sub">Absensi QR <i>real-time</i>, Ujian CBT, dan Portal Pantauan Orang Tua.</p>
+        </div>
+      </div>
+      <div class="hl-card">
+        <div class="hl-ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l3 6.2 6.8 1-5 4.8 1.2 6.8L12 17.5 6 20.8l1.2-6.8-5-4.8 6.8-1L12 2z"/></svg>
+        </div>
+        <div>
+          <h3 class="hl-title">Berprestasi</h3>
+          <p class="hl-sub">Aktif meraih podium pada kejuaraan olahraga &amp; keagamaan kecamatan.</p>
+        </div>
+      </div>
+      <div class="hl-card">
+        <div class="hl-ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div>
+          <h3 class="hl-title">Kuota Terukur (40)</h3>
+          <p class="hl-sub">Rasio kelas ideal agar pembinaan akhlak &amp; akademik lebih fokus.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. SAMBUTAN KEPALA MADRASAH & VISI MISI ================= -->
+  <section class="content-sec" id="profil">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-kicker">Profil Madrasah</div>
+        <h2 class="sec-title">Sambutan Kepala Madrasah &amp; Arah Pendidikan</h2>
+        <p class="sec-desc">Komitmen MTs Ittifaq Pinggir menghadirkan lingkungan belajar yang aman, ramah, religius, dan adaptif terhadap perkembangan teknologi.</p>
+      </div>
+
+      <div class="profil-grid">
+        <div class="kamad-card">
+          <div>
+            <div class="kamad-quote-mark">&ldquo;</div>
+            <p class="kamad-text">
+              Assalamu'alaikum Warahmatullahi Wabarakatuh. Kehadiran Website Resmi dan Portal Digital MTs Ittifaq Pinggir merupakan wujud ikhtiar kami untuk membuka akses informasi yang cepat, transparan, dan terpercaya bagi masyarakat serta wali murid.
+              <br/><br/>
+              Di madrasah ini, kami tidak sekadar membekali peserta didik dengan penguasaan ilmu pengetahuan dan teknologi, tetapi juga menanamkan adab, kedisiplinan ibadah, serta kecintaan terhadap Al-Qur'an sebagai bekal masa depan mereka.
+            </p>
+          </div>
+          <div class="kamad-profile">
+            <div class="kamad-avatar">
+              <div class="kamad-avatar-in" id="avatarKamad">TM</div>
+            </div>
+            <div>
+              <div class="kamad-name">TUMIRAH, S.Pd.</div>
+              <div class="kamad-role">Kepala Madrasah • MTs Ittifaq Pinggir</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="visimisi-stack">
+          <div class="vm-card">
+            <div class="vm-label">Visi Madrasah</div>
+            <p class="vm-visi">
+              &ldquo;Terwujudnya Peserta Didik yang Bertaqwa, Berakhlakul Karimah, Cerdas, Terampil, dan Berdaya Saing di Era Digital.&rdquo;
+            </p>
+          </div>
+          <div class="vm-card" style="flex:1;">
+            <div class="vm-label">Misi Utama</div>
+            <ol class="vm-list">
+              <li>Menanamkan keimanan, ketakwaan, serta pembiasaan ibadah harian (Shalat Dhuha, Tadarus Al-Qur'an, dan akhlak mulia).</li>
+              <li>Menyelenggarakan pembelajaran aktif dan bermakna berbasis Kurikulum Merdeka dan Cinta (KBC Panca Cinta).</li>
+              <li>Mengembangkan ekosistem administrasi dan asesmen berbasis digital yang transparan bersama orang tua.</li>
+              <li>Membina bakat, minat, serta prestasi peserta didik di bidang sains, keagamaan, olahraga, dan keterampilan.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. KEUNGGULAN & EKOSISTEM DIGITAL ================= -->
+  <section class="content-sec alt-bg" id="keunggulan">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-kicker">Program &amp; Inovasi</div>
+        <h2 class="sec-title">Mengapa Memilih MTs Ittifaq Pinggir?</h2>
+        <p class="sec-desc">Perpaduan harmonis antara tradisi keilmuan madrasah dengan layanan digital mandiri yang memudahkan siswa maupun orang tua.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feat-card">
+          <div class="feat-ico fi-em">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm-4 2h2"/></svg>
+          </div>
+          <h3>Absensi QR &amp; Notifikasi Instan</h3>
+          <p>Setiap peserta didik dibekali Kartu Pelajar ber-QR Code. Kehadiran tercatat cepat oleh piket dan langsung masuk notifikasi ke ponsel orang tua.</p>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-ico fi-teal">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+          </div>
+          <h3>Portal Pantauan Orang Tua</h3>
+          <p>Melalui aplikasi Portal Terpadu, orang tua dapat memantau jadwal pelajaran, kalender kehadiran, pengumuman, poin prestasi, hingga rincian administrasi.</p>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-ico fi-deep">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L4 5.5v6.2c0 5 3.4 9.6 8 10.8 4.6-1.2 8-5.8 8-10.8V5.5L12 2z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3>Ujian CBT Mandiri &amp; Jujur</h3>
+          <p>Asesmen semester dan latihan harian dilaksanakan melalui sistem Computer-Based Test (CBT) dengan proteksi layar guna melatih kemandirian dan kejujuran.</p>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-ico fi-gold">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+          </div>
+          <h3>Pembinaan Ibadah &amp; Al-Qur'an</h3>
+          <p>Pembiasaan Shalat Dhuha berjamaah, baca tulis Al-Qur'an, hafalan surat pilihan, serta penguatan fikih ibadah harian di lingkungan madrasah.</p>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-ico fi-blue">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6c4.2 2.4 7.8 6 10.2 10.2M18.4 5.6C14.2 8 10.6 11.6 8.2 15.8M3 12h18"/></svg>
+          </div>
+          <h3>Ekstrakurikuler &amp; Prestasi</h3>
+          <p>Pembinaan bakat olahraga bola voli (peraih Juara 2 &amp; Juara 3 turnamen tingkat kecamatan), Pramuka, seni islami, dan kompetisi akademik.</p>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-ico fi-rose">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </div>
+          <h3>Lingkungan Ramah &amp; Kekeluargaan</h3>
+          <p>Dengan daya tampung terukur 40 peserta didik baru per tahun ajaran, setiap anak mendapatkan perhatian pendidik dan wali kelas secara lebih dekat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6. MAJELIS GURU ================= -->
+  <section class="content-sec" id="guru">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-kicker">Pendidik &amp; Tenaga Kependidikan</div>
+        <h2 class="sec-title">Majelis Guru MTs Ittifaq Pinggir</h2>
+        <p class="sec-desc">Dibimbing oleh pendidik berdedikasi yang siap mendampingi tumbuh kembang akademik maupun karakter islami peserta didik.</p>
+      </div>
+      <div class="guru-grid" id="gridMajelisGuru"></div>
+    </div>
+  </section>
+
+  <!-- ================= 7. BERITA MADRASAH (LIVE FEED BLOGGER) ================= -->
+  <section class="content-sec alt-bg" id="berita">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-kicker">Kabar Terkini</div>
+        <h2 class="sec-title">Berita &amp; Kegiatan Madrasah</h2>
+        <p class="sec-desc">Dokumentasi kegiatan pembelajaran, prestasi peserta didik, dan informasi terbaru dari MTs Ittifaq Pinggir.</p>
+      </div>
+      <div class="news-grid" id="gridBeritaWeb">
+        <div class="news-skel"></div>
+        <div class="news-skel"></div>
+        <div class="news-skel"></div>
+        <div class="news-skel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 8. CTA BANNER SPMB ================= -->
+  <section class="content-sec" style="padding-bottom:24px;">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <h2>Siap Bergabung di MTs Ittifaq Pinggir?</h2>
+          <p>Kuota penerimaan murid baru Kelas VII dibatasi <b>40 kursi</b> agar pembinaan tetap optimal. Lengkapi formulir dari rumah dan dapatkan Bukti Pendaftaran PDF + QR Code seketika.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="spmb.html#daftar" class="btn-hero-gold">Daftar Sekarang &rarr;</a>
+          <a href="spmb.html#cek-status" class="btn-hero-glass">Cek Status</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 9. KONTAK & PETA LOKASI ================= -->
+  <section class="content-sec" id="kontak" style="padding-top:36px;">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-kicker">Hubungi Kami</div>
+        <h2 class="sec-title">Lokasi &amp; Sekretariat SPMB</h2>
+        <p class="sec-desc">Silakan berkunjung langsung ke sekretariat madrasah pada jam kerja atau hubungi panitia SPMB melalui WhatsApp.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="c-row">
+            <div class="c-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="c-lbl">Alamat Madrasah</div>
+              <div class="c-val">Jl. Gajah Mada KM 11, Kelurahan Titian Antui, Kecamatan Pinggir, Kabupaten Bengkalis, Provinsi Riau 28784</div>
+            </div>
+          </div>
+
+          <div class="c-row">
+            <div class="c-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <div>
+              <div class="c-lbl">Jam Pelayanan Sekretariat</div>
+              <div class="c-val">Senin – Sabtu, Pukul 07.30 – 13.30 WIB</div>
+            </div>
+          </div>
+
+          <div class="c-row">
+            <div class="c-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.8 19.8 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="c-lbl">Layanan Panitia SPMB</div>
+              <div class="c-val" id="kontakWaLabel">Hubungi Panitia SPMB via WhatsApp</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:4px;">
+            <a id="btnWaPanitiaWeb" href="spmb.html" class="btn-hero-gold" style="padding:12px 18px;font-size:13px;">💬 Tanya Panitia SPMB</a>
+            <a href="https://syahsubakti.github.io/portal-terpadu-mts-ittifaq/" target="_blank" rel="noopener noreferrer" class="btn-mr btn-mr-src" style="padding:12px 16px;">Portal Siswa &amp; Guru &rsaquo;</a>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <iframe
+            title="Peta Lokasi MTs Ittifaq Pinggir"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=MTs+Ittifaq+Pinggir+Titian+Antui+Bengkalis+Riau&output=embed">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <a href="#beranda" class="brand-link">
+          <div class="brand-logo" style="width:40px;height:40px;">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiinZgP26QrDO8D4RLHCVqPZlmdYjYqT5RfQgqvO1L5mX-RimWy_XLw1GHe07yy-rgVh7qYvClEydC1F7OE6XYD0dXHAvwKhH8goaTcLi19zQZXxWUqIdBbc3VPXABsNOQGnCKkrlMw8Hu-aks8W9I5x6NmHx5-jY5SCx_h_16M5CCtsR_r0lClbcL3Dwe4/w214-h214/Logo%20Ittifaq.png" alt="Logo" />
+          </div>
+          <div>
+            <div class="brand-name" style="font-size:14.5px;">MTs ITTIFAQ PINGGIR</div>
+            <div style="font-size:11px;color:#a7f3d0;">Yayasan Ittifaq Pinggir • Kemenag Kab. Bengkalis</div>
+          </div>
+        </a>
+
+        <div class="footer-links">
+          <a href="#profil">Profil</a>
+          <a href="#keunggulan">Program</a>
+          <a href="#berita">Berita</a>
+          <a href="spmb.html">SPMB / PMBM</a>
+          <a href="https://syahsubakti.github.io/portal-terpadu-mts-ittifaq/" target="_blank" rel="noopener noreferrer">Portal Terpadu</a>
+        </div>
+      </div>
+
+      <div class="footer-copy">
+        <span>&copy; <span id="thnFooter">2026</span> MTs Ittifaq Pinggir. Seluruh hak cipta dilindungi.</span>
+        <span>Ekosistem Digital Madrasah • Titian Antui, Pinggir, Riau</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL PEMBACA BERITA ================= -->
+  <div class="modal-backdrop" id="modalBacaBerita" onclick="if(event.target===this) tutupModalBerita_()">
+    <div class="modal-card">
+      <div class="mr-hero" id="mrHeroWrap">
+        <button type="button" class="mr-close" onclick="tutupModalBerita_()" aria-label="Tutup">&times;</button>
+        <img id="mrImg" src="" alt="" />
+      </div>
+      <div class="mr-body">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="news-kat" id="mrKat">BERITA</span>
+          <span style="font-size:12px;font-weight:700;color:#64748b;" id="mrTgl">-</span>
+        </div>
+        <h3 class="mr-title" id="mrJudul">-</h3>
+        <div class="mr-content" id="mrIsi"></div>
+        <div class="mr-foot">
+          <button type="button" class="btn-mr btn-mr-wa" onclick="bagikanBeritaWaWeb_()">📲 Bagikan ke WhatsApp</button>
+          <a id="mrLinkAsli" href="#" target="_blank" rel="noopener noreferrer" class="btn-mr btn-mr-src">Buka Artikel Asli &rsaquo;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG_WEB = {
+      // Tempel URL Web App (/exec) dari proyek Google Apps Script SPMB mandiri yang baru
+      URL_API_GAS: 'TEMPEL_URL_WEBAPP_SPMB_EXEC_DI_SINI',
+      URL_PORTAL_TERPADU: 'https://syahsubakti.github.io/portal-terpadu-mts-ittifaq/',
+      BLOGGER_FEED_JSONP: 'https://mtsittifaq.blogspot.com/feeds/posts/default/-/Berita?alt=json-in-script&max-results=8',
+      KUOTA_DEFAULT: 40,
+      TA_DEFAULT: '2027/2028',
+      WA_PANITIA_DEFAULT: '' // Opsional: isi misal '6281234567890' atau atur lewat sheet SPMB_Pengaturan
+    };
+
+    function isApiGasSiap_() {
+      const u = String(CONFIG_WEB.URL_API_GAS || '').trim();
+      return /^https:\/\/script\.google\.com\//i.test(u) && u.indexOf('TEMPEL_') === -1;
+    }
+
+    const GURU_FALLBACK = [
+      { nama: 'TUMIRAH, S.Pd.',      jabatan: 'Kepala Madrasah',       mapel: "Al-Qur'an Hadis", foto: '' },
+      { nama: 'Syah Subakti, S.Si.', jabatan: 'Wali Kelas 8A & Operator', mapel: 'Ilmu Pengetahuan Alam (IPA)', foto: '' },
+      { nama: 'Putri Amanda, S.E.',  jabatan: 'Wali Kelas',            mapel: 'Ilmu Pengetahuan Sosial (IPS)', foto: '' },
+      { nama: 'Romawan, S.A.P.',     jabatan: 'Pendidik',              mapel: 'PPKn', foto: '' }
+    ];
+
+    let daftarBeritaWeb = [];
+    let beritaAktifWeb = null;
+
+    function esc_(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function(m) {
+        return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m];
+      });
+    }
+
+    function inisial_(nama) {
+      return String(nama || 'MT').trim().split(/\s+/).slice(0, 2).map(function(w) { return w[0] || ''; }).join('').toUpperCase() || 'MT';
+    }
+
+    function toggleMobileMenu_() {
+      document.getElementById('mobileDrawer').classList.toggle('open');
+    }
+    function tutupMobileMenu_() {
+      document.getElementById('mobileDrawer').classList.remove('open');
+    }
+
+    window.addEventListener('scroll', function() {
+      const nav = document.getElementById('mainNavbar');
+      if (nav) nav.classList.toggle('scrolled', window.scrollY > 24);
+    });
+
+    function renderDaftarGuru_(list) {
+      const box = document.getElementById('gridMajelisGuru');
+      if (!box) return;
+      const src = (Array.isArray(list) && list.length) ? list : GURU_FALLBACK;
+
+      // Perbarui avatar Kepala Madrasah bila ditemukan foto di Data_Guru
+      const kamad = src.find(function(g) { return /kepala|kamad|tumirah/i.test(g.jabatan + ' ' + g.nama); });
+      if (kamad && kamad.foto) {
+        const avK = document.getElementById('avatarKamad');
+        if (avK) avK.innerHTML = '<img src="' + esc_(kamad.foto) + '" alt="Kepala Madrasah" referrerpolicy="no-referrer" />';
+      }
+
+      box.innerHTML = src.slice(0, 12).map(function(g) {
+        const ini = inisial_(g.nama);
+        const avHtml = g.foto
+          ? '<img src="' + esc_(g.foto) + '" alt="' + esc_(g.nama) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=\'' + esc_(ini) + '\'" />'
+          : esc_(ini);
+        return '<div class="guru-card">'
+          + '<div class="guru-av"><div class="guru-av-in">' + avHtml + '</div></div>'
+          + '<h3 class="guru-name">' + esc_(g.nama) + '</h3>'
+          + '<div class="guru-role">' + esc_(g.jabatan || 'Pendidik') + '</div>'
+          + '<p class="guru-mapel">' + esc_(g.mapel || 'MTs Ittifaq Pinggir') + '</p>'
+          + '</div>';
+      }).join('');
+    }
+
+    function terapkanInfoSpmb_(info) {
+      if (!info) return;
+      const kuota = Number(info.kuota) || CONFIG_WEB.KUOTA_DEFAULT;
+      const terdaftar = Number(info.terdaftar) || 0;
+      const sisa = Math.max(0, kuota - terdaftar);
+      const pct = Math.min(100, Math.max(terdaftar > 0 ? 8 : 0, Math.round((terdaftar / kuota) * 100)));
+      const ta = info.tahunAjaran || CONFIG_WEB.TA_DEFAULT;
+      const buka = info.statusBuka !== false;
+
+      document.getElementById('heroTerdaftar').textContent = terdaftar;
+      document.getElementById('heroKuotaMax').textContent = kuota;
+      document.getElementById('heroQuotaFill').style.width = pct + '%';
+      document.getElementById('heroTaLabel').textContent = 'SPMB / PMBM Kelas VII • TA ' + ta;
+      document.getElementById('heroGelombang').textContent = info.gelombang || 'Gelombang I';
+
+      const pill = document.getElementById('heroLivePillTxt');
+      const badge = document.getElementById('heroStatusBadge');
+      const sisaEl = document.getElementById('heroSisaTxt');
+
+      if (!buka) {
+        if (pill) pill.textContent = 'SPMB TA ' + ta + ' • PENDAFTARAN DITUTUP SEMENTARA';
+        if (badge) { badge.textContent = 'Ditutup'; badge.style.color = '#fecaca'; }
+        if (sisaEl) sisaEl.textContent = 'Menunggu Gelombang Berikutnya';
+      } else if (sisa === 0) {
+        if (pill) pill.textContent = 'SPMB TA ' + ta + ' • KUOTA UTAMA PENUH (DAFTAR CADANGAN DIBUKA)';
+        if (badge) badge.textContent = 'Cadangan';
+        if (sisaEl) sisaEl.textContent = 'Kuota Utama Penuh • Buka Cadangan';
+      } else {
+        if (pill) pill.textContent = 'SPMB / PMBM TA ' + ta + ' DIBUKA • SISA ' + sisa + ' DARI ' + kuota + ' KURSI';
+        if (badge) badge.textContent = 'Dibuka';
+        if (sisaEl) sisaEl.textContent = 'Sisa ' + sisa + ' Kursi Utama';
+      }
+
+      const waNum = String(info.waPanitia || CONFIG_WEB.WA_PANITIA_DEFAULT || '').replace(/[^0-9]/g, '');
+      if (waNum) {
+        const waFmt = waNum.indexOf('0') === 0 ? ('62' + waNum.slice(1)) : waNum;
+        const btnWa = document.getElementById('btnWaPanitiaWeb');
+        const lblWa = document.getElementById('kontakWaLabel');
+        if (btnWa) {
+          btnWa.href = 'https://wa.me/' + waFmt + '?text=' + encodeURIComponent("Assalamu'alaikum Panitia SPMB MTs Ittifaq Pinggir, saya ingin bertanya mengenai pendaftaran siswa baru TA " + ta + ".");
+          btnWa.target = '_blank';
+          btnWa.rel = 'noopener noreferrer';
+        }
+        if (lblWa) lblWa.textContent = '+' + waFmt + ' (WhatsApp Panitia SPMB)';
+      }
+    }
+
+    function renderBeritaWeb_(items) {
+      const box = document.getElementById('gridBeritaWeb');
+      if (!box) return;
+      daftarBeritaWeb = Array.isArray(items) ? items.slice(0, 8) : [];
+      if (!daftarBeritaWeb.length) {
+        box.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;color:#64748b;font-weight:700;">Belum ada berita terbaru yang dipublikasikan.</div>';
+        return;
+      }
+      box.innerHTML = daftarBeritaWeb.map(function(b, idx) {
+        const imgTag = b.gambar
+          ? '<img class="nc-bg" src="' + esc_(b.gambar) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'" />'
+          : '';
+        return '<button type="button" class="news-card" onclick="bukaModalBerita_(' + idx + ')">'
+          + imgTag
+          + '<div class="news-scrim"></div>'
+          + '<div class="news-body">'
+          + '<span class="news-kat">' + esc_(b.kategori || 'BERITA') + '</span>'
+          + '<div><div class="news-date">' + esc_(b.tanggal || '-') + '</div><h3 class="news-title">' + esc_(b.judul) + '</h3></div>'
+          + '</div></button>';
+      }).join('');
+    }
+
+    function bukaModalBerita_(idx) {
+      const item = daftarBeritaWeb[idx];
+      if (!item) return;
+      beritaAktifWeb = item;
+      const img = document.getElementById('mrImg');
+      const hero = document.getElementById('mrHeroWrap');
+      if (item.gambar) {
+        img.src = item.gambar;
+        img.style.display = 'block';
+        hero.style.minHeight = '180px';
+      } else {
+        img.style.display = 'none';
+        hero.style.minHeight = '56px';
+      }
+      document.getElementById('mrKat').textContent = item.kategori || 'BERITA';
+      document.getElementById('mrTgl').textContent = item.tanggal || '-';
+      document.getElementById('mrJudul').textContent = item.judul || '-';
+      document.getElementById('mrIsi').innerHTML = item.kontenHtml || ('<p>' + esc_(item.ringkas || '') + '</p>');
+      const lk = document.getElementById('mrLinkAsli');
+      lk.href = item.link || 'https://mtsittifaq.blogspot.com/';
+      document.getElementById('modalBacaBerita').classList.add('open');
+      document.documentElement.classList.add('modal-open');
+    }
+
+    function tutupModalBerita_() {
+      document.getElementById('modalBacaBerita').classList.remove('open');
+      document.documentElement.classList.remove('modal-open');
+    }
+
+    function bagikanBeritaWaWeb_() {
+      if (!beritaAktifWeb) return;
+      const txt = '📰 *' + (beritaAktifWeb.judul || 'Berita MTs Ittifaq Pinggir') + '*\n'
+        + (beritaAktifWeb.ringkas || '') + '\n\nBaca selengkapnya: ' + (beritaAktifWeb.link || window.location.href);
+      window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener,noreferrer');
+    }
+
+    function sanitasiHtmlBerita_(htmlRaw) {
+      let s = String(htmlRaw || '');
+      s = s.replace(/<script[\s\S]*?<\/script>/gi, '');
+      s = s.replace(/<style[\s\S]*?<\/style>/gi, '');
+      s = s.replace(/<iframe[\s\S]*?<\/iframe>/gi, '');
+      s = s.replace(/\son[a-z]+\s*=\s*(['"])[\s\S]*?\1/gi, '');
+      s = s.replace(/(<img\b[^>]*?)\s(width|height)\s*=\s*(['"])[^'"]*\3/gi, '$1');
+      return s.trim();
+    }
+
+    function muatBeritaLangsungBloggerJsonp_() {
+      const cbName = '__cbBeritaMti_' + Date.now();
+      const s = document.createElement('script');
+      let selesai = false;
+
+      const timer = setTimeout(function() {
+        if (selesai) return;
+        selesai = true;
+        renderBeritaWeb_([]);
+        try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+        if (s.parentNode) s.parentNode.removeChild(s);
+      }, 9000);
+
+      window[cbName] = function(json) {
+        if (selesai) return;
+        selesai = true;
+        clearTimeout(timer);
+        try {
+          const bln = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+          const entries = (json && json.feed && Array.isArray(json.feed.entry)) ? json.feed.entry : [];
+          const items = entries.slice(0, 8).map(function(entry) {
+            const judul = String((entry.title && entry.title.$t) || 'Berita Madrasah').trim();
+            const pubIso = String((entry.published && entry.published.$t) || '');
+            let tanggal = '-';
+            try {
+              const d = new Date(pubIso);
+              if (!isNaN(d.getTime())) {
+                tanggal = String(d.getDate()).padStart(2, '0') + ' ' + bln[d.getMonth()] + ' ' + d.getFullYear();
+              }
+            } catch (e) {}
+            const rawHtml = String((entry.content && entry.content.$t) || (entry.summary && entry.summary.$t) || '');
+            let gambar = '';
+            if (entry['media$thumbnail'] && entry['media$thumbnail'].url) {
+              gambar = String(entry['media$thumbnail'].url).replace(/\/s\d+(-c)?\//i, '/s720/').replace(/\/w\d+-h\d+(-[^\/]+)?\//i, '/s720/');
+            } else {
+              const m = rawHtml.match(/<img[^>]+src=['"]([^'"]+)['"]/i);
+              if (m && m[1]) gambar = m[1];
+            }
+            let link = '';
+            if (Array.isArray(entry.link)) {
+              for (let i = 0; i < entry.link.length; i++) {
+                if (entry.link[i].rel === 'alternate' && entry.link[i].href) { link = entry.link[i].href; break; }
+              }
+            }
+            let kategori = 'BERITA';
+            if (Array.isArray(entry.category)) {
+              for (let i = 0; i < entry.category.length; i++) {
+                const term = String(entry.category[i].term || '').trim();
+                if (term && term.toLowerCase() !== 'berita') { kategori = term.toUpperCase(); break; }
+              }
+            }
+            const ringkasRaw = rawHtml.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim();
+            const ringkas = ringkasRaw.length > 130 ? (ringkasRaw.slice(0, 130).trim() + '...') : ringkasRaw;
+            return { id: '', judul: judul, tanggal: tanggal, kategori: kategori, gambar: gambar, ringkas: ringkas, kontenHtml: sanitasiHtmlBerita_(rawHtml), link: link };
+          });
+          renderBeritaWeb_(items);
+        } catch (err) {
+          renderBeritaWeb_([]);
+        } finally {
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+          if (s.parentNode) s.parentNode.removeChild(s);
+        }
+      };
+
+      s.onerror = function() {
+        if (selesai) return;
+        selesai = true;
+        clearTimeout(timer);
+        renderBeritaWeb_([]);
+        try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+      };
+      s.src = CONFIG_WEB.BLOGGER_FEED_JSONP + '&callback=' + cbName;
+      document.head.appendChild(s);
+    }
+
+    async function muatDataDinamisWeb_() {
+      if (!isApiGasSiap_()) {
+        // Mode pratinjau langsung sebelum URL Web App GAS baru ditempel:
+        // Berita tetap live langsung dari Blogger!
+        muatBeritaLangsungBloggerJsonp_();
+        return;
+      }
+
+      // 1. Berita dari GAS mandiri (fallback otomatis ke Blogger JSONP bila gangguan)
+      fetch(CONFIG_WEB.URL_API_GAS + '?api=portal_berita', { cache: 'no-store' })
+        .then(function(r) { return r.json(); })
+        .then(function(res) {
+          if (res && res.success && Array.isArray(res.items) && res.items.length) renderBeritaWeb_(res.items);
+          else muatBeritaLangsungBloggerJsonp_();
+        })
+        .catch(function() { muatBeritaLangsungBloggerJsonp_(); });
+
+      // 2. Profil Majelis Guru (lintas Spreadsheet Data_Guru) & Kuota Live SPMB
+      fetch(CONFIG_WEB.URL_API_GAS + '?api=portal_profil_web', { cache: 'no-store' })
+        .then(function(r) { return r.json(); })
+        .then(function(res) {
+          if (res && res.success && res.data) {
+            if (Array.isArray(res.data.guru) && res.data.guru.length) renderDaftarGuru_(res.data.guru);
+            if (res.data.spmb) terapkanInfoSpmb_(res.data.spmb);
+          }
+        })
+        .catch(function() {});
+    }
+
+    document.addEventListener('keydown', function(ev) {
+      if (ev.key === 'Escape') {
+        tutupModalBerita_();
+        tutupMobileMenu_();
+      }
+    });
+
+    document.getElementById('thnFooter').textContent = new Date().getFullYear();
+    renderDaftarGuru_(GURU_FALLBACK);
+    terapkanInfoSpmb_({ kuota: CONFIG_WEB.KUOTA_DEFAULT, terdaftar: 0, tahunAjaran: CONFIG_WEB.TA_DEFAULT, statusBuka: true, gelombang: 'Gelombang I' });
+    muatDataDinamisWeb_();
+  </script>
+</body>
+</html>
