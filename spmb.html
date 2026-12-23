@@ -241,6 +241,266 @@
       font-weight: 800;
     }
 
+    /* ================= JADWAL PENTING (BATAS DAFTAR & DAFTAR ULANG) ================= */
+    .dates-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+    .date-pill-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 12px 12px;
+      border: 1.5px solid #d1e7dd;
+      box-shadow: 0 8px 18px -12px rgba(2, 44, 34, 0.16);
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+    .date-pill-card.du {
+      border-color: #fde68a;
+      background: linear-gradient(155deg, #ffffff 0%, #fffbeb 100%);
+    }
+    .dp-ico {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--em-50);
+      border: 1px solid var(--em-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .date-pill-card.du .dp-ico { background: #fef3c7; border-color: #fde68a; }
+    .dp-lbl {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+    }
+    .dp-val {
+      margin-top: 3px;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--em-950);
+      line-height: 1.3;
+    }
+    .date-pill-card.du .dp-val { color: #92400e; }
+
+    /* ================= EFEK INTERAKTIF AREA INFO BIAYA (TAB DAFTAR) ================= */
+    .fee-cta-banner {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 13px 14px;
+      border-radius: 20px;
+      border: 1.5px solid rgba(253, 224, 71, 0.78);
+      background: linear-gradient(128deg, #022c22 0%, #065f46 58%, #0d9488 100%);
+      color: #ffffff;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 12px 24px -10px rgba(4, 120, 87, 0.55), 0 0 0 0 rgba(251, 191, 36, 0.42);
+      animation: feeBannerGlow 2.6s ease-in-out infinite;
+      transition: transform 0.14s ease;
+    }
+    .fee-cta-banner:active { transform: scale(0.975); }
+    .fee-cta-banner::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.34), transparent);
+      transform: skewX(-22deg);
+      animation: feeSheenSweep 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes feeSheenSweep {
+      0% { left: -120%; }
+      42%, 100% { left: 165%; }
+    }
+    @keyframes feeBannerGlow {
+      0%, 100% { box-shadow: 0 12px 24px -10px rgba(4, 120, 87, 0.52), 0 0 0 0 rgba(251, 191, 36, 0.38); }
+      50%      { box-shadow: 0 14px 28px -8px rgba(4, 120, 87, 0.64), 0 0 0 5px rgba(251, 191, 36, 0); }
+    }
+    .fcb-left {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .fcb-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #fde047, #f59e0b);
+      color: #022c22;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(245, 158, 11, 0.45);
+    }
+    .fcb-title { font-size: 12.5px; font-weight: 900; color: #fde047; line-height: 1.2; }
+    .fcb-sub { font-size: 10.5px; font-weight: 600; color: #d1fae5; margin-top: 2px; line-height: 1.3; }
+    .fcb-pill {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+      color: #022c22;
+      font-size: 11px;
+      font-weight: 900;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+    }
+    .fcb-arrow {
+      display: inline-block;
+      animation: arrowNudge 1.3s ease-in-out infinite;
+    }
+    @keyframes arrowNudge {
+      0%, 100% { transform: translateX(0); }
+      50%      { transform: translateX(3px); }
+    }
+
+    /* ================= DAFTAR PENDAFTAR PUBLIK (URUT ABJAD A-Z) ================= */
+    .pub-search-row {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .pub-search-row input {
+      flex: 1;
+      padding: 9.5px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--slate-200);
+      background: #f8fafc;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      outline: none;
+    }
+    .pub-search-row input:focus { border-color: var(--em-600); background: #ffffff; }
+    .btn-pub-ref {
+      width: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--em-100);
+      background: var(--em-50);
+      color: var(--em-800);
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .btn-pub-ref:active { transform: scale(0.94); }
+
+    .pub-list-scroll {
+      max-height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 2px;
+    }
+    .pub-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      padding: 10px 11px;
+      border-radius: 15px;
+      background: #f8fbf9;
+      border: 1px solid #e2eee8;
+    }
+    .pub-item.diterima {
+      background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 78%);
+      border-color: #86efac;
+    }
+    .pub-no {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--em-50);
+      color: var(--em-800);
+      font-size: 11px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .pub-info { flex: 1; min-width: 0; }
+    .pub-nama {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--em-950);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pub-meta {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--slate-500);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pub-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .pub-st {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .btn-pub-dl {
+      border: none;
+      padding: 5.5px 9px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      color: #fde047;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px -4px rgba(4, 120, 87, 0.55);
+    }
+    .btn-pub-dl:active { transform: scale(0.94); }
+    .btn-pub-dl:disabled { opacity: 0.6; cursor: wait; }
+
     /* ================= RINCIAN BIAYA TERSTRUKTUR ================= */
     .fee-list {
       display: flex;
@@ -892,7 +1152,7 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 390px) {
-      .kostum-grid, .row-2 { grid-template-columns: 1fr; }
+      .kostum-grid, .row-2, .dates-strip { grid-template-columns: 1fr; }
       .wiz-nav { grid-template-columns: 1fr; }
     }
 
@@ -948,79 +1208,107 @@
            TAB 1: INFO & RINCIAN BIAYA (PENGANTAR SEBELUM ISI DATA)
            ================================================================ -->
       <section class="tab-view active" id="view-info">
-        <!-- Kartu Rincian Biaya -->
+
+        <!-- Jadwal Penting: Tanggal Terakhir Pendaftaran & Daftar Ulang -->
+        <div class="dates-strip">
+          <div class="date-pill-card">
+            <div class="dp-ico">⏳</div>
+            <div>
+              <div class="dp-lbl">Batas Akhir Daftar</div>
+              <div class="dp-val" id="infoTglAkhirDaftar">10 Juli 2027</div>
+            </div>
+          </div>
+          <div class="date-pill-card du">
+            <div class="dp-ico">📌</div>
+            <div>
+              <div class="dp-lbl">Jadwal Daftar Ulang</div>
+              <div class="dp-val" id="infoTglDaftarUlang">12 – 15 Juli 2027</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu Rincian & Total Biaya Per Jenis Kelamin -->
         <div class="app-card">
           <div class="sec-title-row">
-            <h2 class="sec-title">Rincian Biaya Pendaftaran</h2>
-            <span class="sec-pill">Transparan</span>
+            <h2 class="sec-title">Total Biaya Pendaftaran</h2>
+            <span class="sec-pill">Per Jenis Kelamin</span>
           </div>
 
-          <div class="fee-list">
-            <div class="fee-row">
-              <div class="fee-left">
-                <div class="fee-ico">📝</div>
-                <div>
-                  <div class="fee-name">Biaya Formulir</div>
-                  <div class="fee-sub">Administrasi pendaftaran murid baru</div>
-                </div>
-              </div>
-              <div class="fee-price" id="feeFormulir">Dikonfirmasi</div>
+          <div class="kostum-grid" style="margin-top:0;">
+            <!-- Laki-laki -->
+            <div class="kostum-card">
+              <div class="kc-head"><span>👦</span><span>Laki-laki</span></div>
+              <div class="kc-item"><span>Formulir</span><b id="feeFormL">-</b></div>
+              <div class="kc-item"><span>Pembangunan</span><b id="feePembL">-</b></div>
+              <div class="kc-item"><span>Baju Melayu</span><b id="feeMelayuL">-</b></div>
+              <div class="kc-item"><span>Baju Olahraga</span><b id="feeOlahL">-</b></div>
+              <div class="kc-total"><span>Total Masuk</span><span id="feeTotMasukL">-</span></div>
             </div>
 
-            <div class="fee-row">
-              <div class="fee-left">
-                <div class="fee-ico">🏫</div>
-                <div>
-                  <div class="fee-name">Uang Pembangunan</div>
-                  <div class="fee-sub">Pengembangan sarana prasarana madrasah</div>
-                </div>
-              </div>
-              <div class="fee-price" id="feePembangunan">Dikonfirmasi</div>
+            <!-- Perempuan -->
+            <div class="kostum-card putri">
+              <div class="kc-head"><span>👧</span><span>Perempuan</span></div>
+              <div class="kc-item"><span>Formulir</span><b id="feeFormP">-</b></div>
+              <div class="kc-item"><span>Pembangunan</span><b id="feePembP">-</b></div>
+              <div class="kc-item"><span>Baju Melayu</span><b id="feeMelayuP">-</b></div>
+              <div class="kc-item"><span>Baju Olahraga</span><b id="feeOlahP">-</b></div>
+              <div class="kc-item"><span>Jilbab</span><b id="feeJilbabP">-</b></div>
+              <div class="kc-total"><span>Total Masuk</span><span id="feeTotMasukP">-</span></div>
             </div>
+          </div>
 
+          <!-- SPP Bulanan terpisah jelas -->
+          <div class="fee-list" style="margin-top:10px;">
             <div class="fee-row">
               <div class="fee-left">
                 <div class="fee-ico">📅</div>
                 <div>
                   <div class="fee-name">SPP Bulanan</div>
-                  <div class="fee-sub">Iuran pendidikan per bulan aktif</div>
+                  <div class="fee-sub">Iuran rutin pendidikan per bulan</div>
                 </div>
               </div>
               <div class="fee-price" id="feeSpp">Rp 50.000 / bln</div>
             </div>
           </div>
 
-          <!-- Kostum / Seragam Putra & Putri -->
-          <div style="font-size:12px;font-weight:900;color:#065f46;margin:13px 0 2px;letter-spacing:0.02em;">
-            👕 Paket Baju / Kostum Seragam Madrasah
-          </div>
-          <div class="kostum-grid">
-            <div class="kostum-card">
-              <div class="kc-head"><span>👦</span><span>Laki-laki</span></div>
-              <div class="kc-item"><span>Baju Melayu</span><b id="feeMelayuL">-</b></div>
-              <div class="kc-item"><span>Baju Olahraga</span><b id="feeOlahL">-</b></div>
-              <div class="kc-total"><span>Total Kostum</span><span id="feeTotKostumL">-</span></div>
-            </div>
-
-            <div class="kostum-card putri">
-              <div class="kc-head"><span>👧</span><span>Perempuan</span></div>
-              <div class="kc-item"><span>Baju Melayu</span><b id="feeMelayuP">-</b></div>
-              <div class="kc-item"><span>Baju Olahraga</span><b id="feeOlahP">-</b></div>
-              <div class="kc-item"><span>Jilbab</span><b id="feeJilbabP">-</b></div>
-              <div class="kc-total"><span>Total Kostum</span><span id="feeTotKostumP">-</span></div>
-            </div>
-          </div>
-
           <div class="fee-note-bar" id="boxCatatanBiaya">
-            Pembayaran biaya pendaftaran dilakukan secara langsung saat verifikasi berkas fisik di Sekretariat MTs Ittifaq Pinggir (Senin–Sabtu, 07.30–13.30 WIB) dengan membawa Bukti Pendaftaran.
+            Pembayaran biaya pendaftaran (Formulir, Pembangunan, dan Paket Kostum) dilakukan saat verifikasi berkas &amp; daftar ulang di Sekretariat MTs Ittifaq Pinggir (Senin–Sabtu, 07.30–13.30 WIB).
           </div>
         </div>
 
-        <!-- Kartu Alur & Berkas -->
+        <!-- Tombol Aksi Utama Masuk Formulir -->
+        <button type="button" class="btn-app-primary" style="margin-bottom:12px;" onclick="mulaiIsiFormulirDariInfo_()">
+          <span>Saya Paham &amp; Mulai Isi Formulir</span>
+          <span>&rarr;</span>
+        </button>
+
+        <!-- Kartu Daftar Pendaftar & Status (Urut Abjad A-Z + Unduh Bukti DITERIMA) -->
+        <div class="app-card" id="cardDaftarPublik">
+          <div class="sec-title-row">
+            <h2 class="sec-title">Daftar Pendaftar (A–Z)</h2>
+            <span class="sec-pill" id="badgeTotalPendaftar">0 Pendaftar</span>
+          </div>
+          <div style="font-size:11.5px;color:#475569;font-weight:600;line-height:1.45;margin:-6px 0 10px;">
+            Diurutkan sesuai abjad. Pendaftar berstatus <b style="color:#047857;">DITERIMA</b> dapat langsung mengunduh &amp; mencetak bukti untuk dibawa saat daftar ulang.
+          </div>
+
+          <div class="pub-search-row">
+            <input type="text" id="inpCariDaftarPublik" placeholder="Cari nama pendaftar / asal sekolah..." oninput="renderDaftarPublik_()" />
+            <button type="button" class="btn-pub-ref" id="btnRefDaftarPublik" onclick="muatInfoSpmbLive_(true)" title="Segarkan Daftar">&#8635;</button>
+          </div>
+
+          <div class="pub-list-scroll" id="wadahDaftarPublik">
+            <div style="padding:18px 12px;text-align:center;color:#64748b;font-size:12px;font-weight:600;">
+              Memuat daftar pendaftar...
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu Alur & Syarat Berkas (SKL Wajib) -->
         <div class="app-card">
           <div class="sec-title-row">
-            <h2 class="sec-title">Alur Singkat &amp; Syarat Berkas</h2>
-            <span class="sec-pill">4 Langkah</span>
+            <h2 class="sec-title">Alur &amp; Syarat Berkas Wajib</h2>
+            <span class="sec-pill">4 Berkas</span>
           </div>
           <div class="mini-steps" style="margin-bottom:12px;">
             <div class="ms-item">
@@ -1040,7 +1328,7 @@
             </div>
             <div class="ms-item">
               <span class="ms-num">4</span>
-              <h4>Verifikasi</h4>
+              <h4>Daftar Ulang</h4>
               <p>Bawa bukti &amp; administrasi ke madrasah.</p>
             </div>
           </div>
@@ -1049,16 +1337,11 @@
             <span class="sy-chip wajib">✓ Pas Foto 3×4 (Wajib)</span>
             <span class="sy-chip wajib">✓ Kartu Keluarga (Wajib)</span>
             <span class="sy-chip wajib">✓ Akta Kelahiran (Wajib)</span>
-            <span class="sy-chip">SKL / Rapor SD (Opsional)</span>
+            <span class="sy-chip wajib">✓ SKL / Surat Keterangan Lulus (Wajib)</span>
           </div>
         </div>
 
-        <button type="button" class="btn-app-primary" onclick="mulaiIsiFormulirDariInfo_()">
-          <span>Saya Paham &amp; Mulai Isi Formulir</span>
-          <span>&rarr;</span>
-        </button>
-
-        <a id="btnWaSpmbInfo" href="index.html#kontak" class="btn-app-outline" style="margin-top:9px;">
+        <a id="btnWaSpmbInfo" href="index.html#kontak" class="btn-app-outline">
           💬 Tanya Panitia SPMB via WhatsApp
         </a>
       </section>
@@ -1067,17 +1350,17 @@
            TAB 2: FORMULIR PENDAFTARAN 3 LANGKAH
            ================================================================ -->
       <section class="tab-view" id="view-daftar">
-        <!-- Ringkasan Cepat Pengingat Biaya (selalu dapat diketuk sebelum kirim) -->
-        <div class="app-card" style="padding:12px 14px;background:linear-gradient(135deg,#ecfdf5 0%,#fffbeb 100%);border-color:#a7f3d0;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <div style="font-size:11.5px;font-weight:700;color:#065f46;line-height:1.35;">
-              💡 <b>Info Biaya:</b> Formulir, Pembangunan, Kostum Putra/Putri &amp; SPP
+        <!-- Banner Interaktif Info Biaya (Efek Shimmer & Glow Menarik untuk Diklik) -->
+        <button type="button" class="fee-cta-banner" onclick="pilihTabSpmb_('info')">
+          <div class="fcb-left">
+            <div class="fcb-ico">💰</div>
+            <div style="min-width:0;">
+              <div class="fcb-title">Cek Total Biaya &amp; Jadwal</div>
+              <div class="fcb-sub">Formulir, Pembangunan, Kostum Putra/Putri &amp; SPP</div>
             </div>
-            <button type="button" onclick="pilihTabSpmb_('info')" style="border:none;background:#065f46;color:#fde047;padding:6px 10px;border-radius:10px;font-family:inherit;font-size:10.5px;font-weight:800;white-space:nowrap;cursor:pointer;">
-              Lihat Biaya
-            </button>
           </div>
-        </div>
+          <span class="fcb-pill">Lihat Biaya <span class="fcb-arrow">&rarr;</span></span>
+        </button>
 
         <div class="app-card">
           <div id="bannerTutupSpmb" class="err-box"></div>
@@ -1258,13 +1541,13 @@
                 </div>
               </div>
 
-              <!-- 4. SKL / Rapor -->
+              <!-- 4. Surat Keterangan Lulus (SKL) — Wajib -->
               <div class="upload-card" id="ucSkl">
                 <div class="uc-top">
-                  <span class="uc-name">4. SKL / Rapor Kelas 6</span>
-                  <span class="uc-badge ub-ops" id="tagSkl">Opsional</span>
+                  <span class="uc-name">4. Surat Keterangan Lulus (SKL)</span>
+                  <span class="uc-badge ub-wajib" id="tagSkl">Wajib</span>
                 </div>
-                <div class="uc-prev" id="prevSkl">Opsional — bisa menyusul</div>
+                <div class="uc-prev" id="prevSkl">Belum ada foto SKL</div>
                 <div class="uc-btn-pair">
                   <label class="uc-pick cam">
                     <span>📷 Foto Kamera</span>
@@ -1400,10 +1683,10 @@
         </div>
 
         <div class="bk-info-box">
-          <b>Kelengkapan yang Dibawa ke Sekretariat MTs Ittifaq Pinggir:</b><br/>
-          1. Lembar Bukti Pendaftaran ini (cetak atau tunjukkan dari layar HP).<br/>
-          2. Fotokopi Kartu Keluarga (2 lembar), Fotokopi Akta Kelahiran (2 lembar), dan Pas Foto 3×4 (2 lembar).<br/>
-          3. Biaya administrasi (Formulir, Pembangunan, Kostum Seragam, dan SPP) sesuai ketentuan madrasah.
+          <b>Kelengkapan yang Dibawa saat Daftar Ulang (<span id="bkJadwalDu">12 – 15 Juli 2027</span>):</b><br/>
+          1. Lembar Bukti Pendaftaran ini (dicetak untuk diserahkan ke Panitia SPMB).<br/>
+          2. Fotokopi Kartu Keluarga (2 lembar), Akta Kelahiran (2 lembar), SKL (2 lembar), dan Pas Foto 3×4 (2 lembar).<br/>
+          3. Biaya administrasi (Formulir, Pembangunan, Paket Kostum, dan SPP) sesuai ketentuan madrasah.
         </div>
 
         <div class="bk-sign-row">
@@ -1427,7 +1710,7 @@
   <script>
     const CONFIG_SPMB = {
       // Tempel URL Web App (/exec) dari proyek Google Apps Script SPMB mandiri yang baru
-      URL_API_GAS: 'https://script.google.com/macros/s/AKfycbw_DfaZzpoy08Jvko_UihtcdRA8vWQdYx4nXvut2a_1TEUng7uegjNTSsXi-IY4TY1NYw/exec',
+      URL_API_GAS: 'TEMPEL_URL_WEBAPP_SPMB_EXEC_DI_SINI',
       KUOTA_DEFAULT: 40,
       TA_DEFAULT: '2027/2028',
       // Nominal cadangan sebelum ditarik dari sheet SPMB_Pengaturan (0 = tampil 'Sesuai Ketentuan')
@@ -1700,8 +1983,8 @@
         tampilErrForm_('Periksa kembali data Orang Tua dan Nomor WhatsApp pada Langkah 2.');
         return;
       }
-      if (!berkasSiap.foto || !berkasSiap.kk || !berkasSiap.akta) {
-        tampilErrForm_('Pas Foto 3×4, Kartu Keluarga (KK), dan Akta Kelahiran wajib difoto atau diunggah terlebih dahulu.');
+      if (!berkasSiap.foto || !berkasSiap.kk || !berkasSiap.akta || !berkasSiap.skl) {
+        tampilErrForm_('Keempat berkas wajib (Pas Foto 3×4, Kartu Keluarga, Akta Kelahiran, dan SKL) harus difoto atau diunggah terlebih dahulu.');
         return;
       }
       if (!document.getElementById('chkSetuju').checked) {
@@ -1891,7 +2174,15 @@
       document.getElementById('bkAlamat').textContent = d.alamat || '-';
       document.getElementById('bkOrtu').textContent = (d.namaAyah || '-') + ' / ' + (d.namaIbu || '-');
       document.getElementById('bkWa').textContent = d.noWa || '-';
-      document.getElementById('bkBerkas').textContent = d.berkas || 'Pas Foto, KK, Akta Kelahiran';
+      document.getElementById('bkBerkas').textContent = d.berkas || 'Pas Foto, KK, Akta Kelahiran, SKL';
+      const elDu = document.getElementById('bkJadwalDu');
+      if (elDu) elDu.textContent = infoSpmbAktif.tglDaftarUlang || 'Sesuai Jadwal Madrasah';
+      const stBkEl = document.getElementById('bkStatus');
+      if (stBkEl) {
+        const isAcc = String(d.status || '').toUpperCase().indexOf('DITERIMA') > -1;
+        stBkEl.textContent = isAcc ? '✓ DITERIMA (SIAP DAFTAR ULANG)' : (d.status || 'MENUNGGU VERIFIKASI');
+        stBkEl.style.color = isAcc ? '#047857' : '#b45309';
+      }
       document.getElementById('bkWaktu').textContent = d.waktuDaftar || '-';
       document.getElementById('bkTtdOrtu').textContent = d.namaAyah || d.namaIbu || '........................';
       try {
@@ -1922,24 +2213,22 @@
       document.getElementById('prevFoto').textContent = 'Belum ada pas foto';
       document.getElementById('prevKk').textContent = 'Belum ada foto KK';
       document.getElementById('prevAkta').textContent = 'Belum ada foto Akta';
-      document.getElementById('prevSkl').textContent = 'Opsional — bisa menyusul';
-      ['Foto', 'Kk', 'Akta'].forEach(function(c) {
+      document.getElementById('prevSkl').textContent = 'Belum ada foto SKL';
+      ['Foto', 'Kk', 'Akta', 'Skl'].forEach(function(c) {
         const t = document.getElementById('tag' + c);
         if (t) { t.className = 'uc-badge ub-wajib'; t.textContent = 'Wajib'; }
         const card = document.getElementById('uc' + c);
         if (card) card.classList.remove('loaded');
       });
-      const tS = document.getElementById('tagSkl');
-      if (tS) { tS.className = 'uc-badge ub-ops'; tS.textContent = 'Opsional'; }
-      const cS = document.getElementById('ucSkl');
-      if (cS) cS.classList.remove('loaded');
       tutupModalBukti_();
       pindahStepWizard_(1);
       pilihTabSpmb_('daftar');
       showToast_('Formulir dibersihkan untuk pendaftar berikutnya.');
     }
 
-    // ================= RENDER KUOTA & RINCIAN BIAYA LIVE =================
+    // ================= RENDER KUOTA, JADWAL, TOTAL BIAYA & DAFTAR PENDAFTAR =================
+    let daftarPublikAktif = [];
+
     function terapkanBiayaUI_(biayaObj) {
       const b = Object.assign({}, CONFIG_SPMB.BIAYA_DEFAULT, biayaObj || {});
       const formN = parseInt(b.formulir, 10) || 0;
@@ -1949,20 +2238,100 @@
       const jlbN  = parseInt(b.jilbab, 10) || 0;
       const sppN  = parseInt(b.spp, 10) || 0;
 
-      document.getElementById('feeFormulir').textContent    = fmtRp_(formN, '');
-      document.getElementById('feePembangunan').textContent = fmtRp_(pembN, '');
-      document.getElementById('feeSpp').textContent         = sppN > 0 ? fmtRp_(sppN, ' / bln') : 'Sesuai Ketentuan';
-
+      // Rincian & Total Keseluruhan Laki-laki (Formulir + Pembangunan + Kostum)
+      document.getElementById('feeFormL').textContent   = fmtRp_(formN, '');
+      document.getElementById('feePembL').textContent   = fmtRp_(pembN, '');
       document.getElementById('feeMelayuL').textContent = fmtRp_(melN, '');
       document.getElementById('feeOlahL').textContent   = fmtRp_(olhN, '');
-      const totL = (melN > 0 || olhN > 0) ? (melN + olhN) : 0;
-      document.getElementById('feeTotKostumL').textContent = fmtRp_(totL, '');
+      const totL = formN + pembN + melN + olhN;
+      document.getElementById('feeTotMasukL').textContent = fmtRp_(totL, '');
 
+      // Rincian & Total Keseluruhan Perempuan (Formulir + Pembangunan + Kostum + Jilbab)
+      document.getElementById('feeFormP').textContent   = fmtRp_(formN, '');
+      document.getElementById('feePembP').textContent   = fmtRp_(pembN, '');
       document.getElementById('feeMelayuP').textContent = fmtRp_(melN, '');
       document.getElementById('feeOlahP').textContent   = fmtRp_(olhN, '');
       document.getElementById('feeJilbabP').textContent = fmtRp_(jlbN, '');
-      const totP = (melN > 0 || olhN > 0 || jlbN > 0) ? (melN + olhN + jlbN) : 0;
-      document.getElementById('feeTotKostumP').textContent = fmtRp_(totP, '');
+      const totP = formN + pembN + melN + olhN + jlbN;
+      document.getElementById('feeTotMasukP').textContent = fmtRp_(totP, '');
+
+      // SPP Bulanan
+      document.getElementById('feeSpp').textContent = sppN > 0 ? fmtRp_(sppN, ' / bln') : 'Sesuai Ketentuan';
+    }
+
+    function renderDaftarPublik_() {
+      const box = document.getElementById('wadahDaftarPublik');
+      const badge = document.getElementById('badgeTotalPendaftar');
+      if (!box) return;
+
+      const q = ((document.getElementById('inpCariDaftarPublik') && document.getElementById('inpCariDaftarPublik').value) || '').toLowerCase().trim();
+      const urut = daftarPublikAktif.slice().sort(function(a, b) {
+        return String(a.nama || '').localeCompare(String(b.nama || ''), 'id');
+      });
+
+      if (badge) badge.textContent = urut.length + ' Pendaftar';
+
+      const tampil = urut.filter(function(item) {
+        if (!q) return true;
+        return String(item.nama || '').toLowerCase().indexOf(q) > -1
+          || String(item.asalSekolah || '').toLowerCase().indexOf(q) > -1
+          || String(item.noReg || '').toLowerCase().indexOf(q) > -1;
+      });
+
+      if (!tampil.length) {
+        box.innerHTML = '<div style="padding:18px 12px;text-align:center;color:#64748b;font-size:12px;font-weight:600;border-radius:14px;background:#f8fafc;border:1.5px dashed #cbd5e1;">'
+          + (urut.length === 0 ? 'Belum ada pendaftar yang tercatat saat ini.' : 'Nama pendaftar tidak ditemukan pada pencarian ini.')
+          + '</div>';
+        return;
+      }
+
+      box.innerHTML = tampil.map(function(item, idx) {
+        const stUp = String(item.status || 'MENUNGGU VERIFIKASI').toUpperCase();
+        const isDiterima = (stUp === 'DITERIMA');
+        let stCls = 'sb-wait';
+        let stLbl = 'Menunggu';
+        if (isDiterima) { stCls = 'sb-ok'; stLbl = 'Diterima'; }
+        else if (stUp.indexOf('TERVERIFIKASI') > -1) { stCls = 'sb-ver'; stLbl = 'Terverifikasi'; }
+        else if (stUp.indexOf('CADANGAN') > -1) { stCls = 'sb-cad'; stLbl = 'Cadangan'; }
+        else if (stUp.indexOf('DITOLAK') > -1) { stCls = 'sb-no'; stLbl = 'Ditolak'; }
+
+        const btnDl = isDiterima
+          ? '<button type="button" class="btn-pub-dl" onclick="unduhBuktiDariDaftar_(\'' + esc_(item.noReg) + '\', this)">🖨️ Unduh Bukti</button>'
+          : '';
+
+        return '<div class="pub-item' + (isDiterima ? ' diterima' : '') + '">'
+          + '<div class="pub-no">' + (idx + 1) + '</div>'
+          + '<div class="pub-info">'
+          + '<div class="pub-nama">' + esc_(item.nama) + '</div>'
+          + '<div class="pub-meta">' + esc_(item.asalSekolah || '-') + ' • ' + esc_(item.noReg) + '</div>'
+          + '</div>'
+          + '<div class="pub-right">'
+          + '<span class="pub-st ' + stCls + '">' + stLbl + '</span>'
+          + btnDl
+          + '</div>'
+          + '</div>';
+      }).join('');
+    }
+
+    async function unduhBuktiDariDaftar_(noReg, btnEl) {
+      if (!noReg || !isApiSpmbSiap_()) {
+        showToast_('Server SPMB belum ditautkan.');
+        return;
+      }
+      const txtAsli = btnEl ? btnEl.textContent : '';
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = '⏳...'; }
+      try {
+        const res = await fetch(CONFIG_SPMB.URL_API_GAS + '?api=spmb_cek_status&q=' + encodeURIComponent(noReg), { cache: 'no-store' });
+        const hasil = await res.json();
+        if (!hasil || !hasil.success || !hasil.data) {
+          throw new Error((hasil && hasil.message) || 'Gagal mengambil data bukti pendaftaran.');
+        }
+        tampilkanModalBukti_(hasil.data);
+      } catch (err) {
+        showToast_(err.message || 'Gagal memuat bukti pendaftaran.');
+      } finally {
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = txtAsli; }
+      }
     }
 
     function terapkanKuotaUI_(info) {
@@ -1978,6 +2347,13 @@
       document.getElementById('qFill').style.width       = pct + '%';
       document.getElementById('qSubLabel').textContent   = (infoSpmbAktif.gelombang || 'Gelombang I')
         + (infoSpmbAktif.jadwalInfo ? (' • ' + infoSpmbAktif.jadwalInfo) : '');
+
+      if (infoSpmbAktif.tglAkhirDaftar) {
+        document.getElementById('infoTglAkhirDaftar').textContent = infoSpmbAktif.tglAkhirDaftar;
+      }
+      if (infoSpmbAktif.tglDaftarUlang) {
+        document.getElementById('infoTglDaftarUlang').textContent = infoSpmbAktif.tglDaftarUlang;
+      }
 
       const pill = document.getElementById('qStatusPill');
       const sisaEl = document.getElementById('qSisaLabel');
@@ -2009,6 +2385,10 @@
       if (infoSpmbAktif.biayaInfo) {
         document.getElementById('boxCatatanBiaya').textContent = infoSpmbAktif.biayaInfo;
       }
+      if (Array.isArray(infoSpmbAktif.pendaftar)) {
+        daftarPublikAktif = infoSpmbAktif.pendaftar;
+        renderDaftarPublik_();
+      }
 
       const waNum = String(infoSpmbAktif.waPanitia || '').replace(/[^0-9]/g, '');
       if (waNum) {
@@ -2020,14 +2400,25 @@
       }
     }
 
-    function muatInfoSpmbLive_() {
-      if (!isApiSpmbSiap_()) return;
-      fetch(CONFIG_SPMB.URL_API_GAS + '?api=spmb_info', { cache: 'no-store' })
+    function muatInfoSpmbLive_(paksa) {
+      if (!isApiSpmbSiap_()) {
+        renderDaftarPublik_();
+        return;
+      }
+      const btnRef = document.getElementById('btnRefDaftarPublik');
+      if (paksa && btnRef) { btnRef.disabled = true; btnRef.textContent = '⏳'; }
+      fetch(CONFIG_SPMB.URL_API_GAS + '?api=spmb_info' + (paksa ? '&refresh=1' : ''), { cache: 'no-store' })
         .then(function(r) { return r.json(); })
         .then(function(res) {
-          if (res && res.success && res.data) terapkanKuotaUI_(res.data);
+          if (res && res.success && res.data) {
+            terapkanKuotaUI_(res.data);
+            if (paksa) showToast_('Daftar pendaftar & kuota berhasil disegarkan.');
+          }
         })
-        .catch(function() {});
+        .catch(function() { renderDaftarPublik_(); })
+        .finally(function() {
+          if (btnRef) { btnRef.disabled = false; btnRef.innerHTML = '&#8635;'; }
+        });
     }
 
     document.addEventListener('keydown', function(ev) {
