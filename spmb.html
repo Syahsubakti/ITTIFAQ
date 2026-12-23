@@ -1151,6 +1151,558 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    /* ================= TOPBAR ACTION GROUP & PANITIA TRIGGER ================= */
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-top-panitia {
+      padding: 7.5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(253, 224, 71, 0.55);
+      background: rgba(251, 191, 36, 0.16);
+      color: #fef08a;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.14s ease, background 0.16s ease;
+    }
+    .btn-top-panitia:hover { background: rgba(251, 191, 36, 0.28); }
+    .btn-top-panitia:active { transform: scale(0.95); }
+
+    /* ================= TOMBOL PENDAFTAR BERKILAU DI BAWAH "DIBUKA" ================= */
+    .qc-right-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-pendaftar-spark {
+      position: relative;
+      overflow: hidden;
+      border: 1.5px solid #f59e0b;
+      border-radius: 999px;
+      padding: 5.5px 11px;
+      background: linear-gradient(135deg, #065f46 0%, #047857 62%, #0d9488 100%);
+      color: #fde047;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      box-shadow: 0 6px 14px -5px rgba(4, 120, 87, 0.58), 0 0 0 0 rgba(251, 191, 36, 0.52);
+      animation: pendaftarPulse 2.3s ease-in-out infinite;
+      transition: transform 0.14s ease;
+    }
+    .btn-pendaftar-spark:active { transform: scale(0.94); }
+    .btn-pendaftar-spark::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.65), transparent);
+      transform: skewX(-24deg);
+      animation: pendaftarSparkSweep 2.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes pendaftarSparkSweep {
+      0% { left: -130%; }
+      45%, 100% { left: 165%; }
+    }
+    @keyframes pendaftarPulse {
+      0%, 100% { box-shadow: 0 6px 14px -5px rgba(4, 120, 87, 0.55), 0 0 0 0 rgba(251, 191, 36, 0.5); }
+      50%      { box-shadow: 0 8px 18px -4px rgba(4, 120, 87, 0.65), 0 0 0 5px rgba(251, 191, 36, 0); }
+    }
+    .spark-star {
+      display: inline-block;
+      animation: starTwinkle 1.4s ease-in-out infinite;
+    }
+    @keyframes starTwinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+      50%      { transform: scale(1.22) rotate(14deg); opacity: 0.78; }
+    }
+    .spark-cnt {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #fde047;
+      color: #022c22;
+      font-size: 10px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= MODAL DATA PENDAFTAR PUBLIK ================= */
+    .sheet-modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90dvh;
+      background: #ffffff;
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.48);
+      border: 1.5px solid rgba(253, 224, 71, 0.45);
+    }
+    .sheet-modal-head {
+      background: linear-gradient(135deg, #022c22 0%, #065f46 70%, #0d9488 100%);
+      color: #ffffff;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid var(--gold-400);
+      flex-shrink: 0;
+    }
+    .smh-title { margin: 0; font-size: 15.5px; font-weight: 900; color: #fde047; }
+    .smh-sub { margin: 2px 0 0; font-size: 11px; color: #d1fae5; font-weight: 600; }
+    .btn-modal-x {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sheet-modal-body {
+      padding: 14px 15px 16px;
+      overflow-y: auto;
+      flex: 1;
+      background: #f4f7f6;
+    }
+
+    /* ================= MODAL PIN PANITIA (KEYPAD 0-9 + KEYBOARD) ================= */
+    .pin-modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: #ffffff;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.52);
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+    }
+    .pin-body {
+      padding: 18px 18px 20px;
+      text-align: center;
+    }
+    .pin-input-display {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 15px;
+      border: 2px solid #a7f3d0;
+      background: #f0fdf4;
+      font-family: inherit;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.35em;
+      text-align: center;
+      color: #022c22;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    .pin-input-display:focus { border-color: #047857; background: #ffffff; }
+    .pin-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .pk-btn {
+      height: 48px;
+      border-radius: 14px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.12s ease;
+    }
+    .pk-btn:active { transform: scale(0.94); background: #dcfce7; border-color: #059669; }
+    .pk-btn.fn { font-size: 13px; background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .pk-btn.go { font-size: 13px; background: linear-gradient(135deg, #065f46, #047857); color: #fde047; border-color: #047857; }
+
+    /* ================= MODAL MINI VERIFIKATOR PANITIA ================= */
+    .verif-modal-card {
+      width: 100%;
+      max-width: 960px;
+      height: 92dvh;
+      background: #f4f7f6;
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+      border: 1.5px solid rgba(253, 224, 71, 0.55);
+    }
+    .verif-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-vh-mini {
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-vh-mini.lock { border-color: rgba(254, 202, 202, 0.55); background: rgba(220, 38, 38, 0.32); color: #fecaca; }
+
+    .verif-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .vs-box {
+      background: #ffffff;
+      border: 1px solid #d1e7dd;
+      border-radius: 14px;
+      padding: 9px 6px;
+      text-align: center;
+    }
+    .vs-num { font-size: 17px; font-weight: 900; color: #022c22; font-variant-numeric: tabular-nums; }
+    .vs-lbl { font-size: 9.5px; font-weight: 800; color: #64748b; text-transform: uppercase; margin-top: 2px; }
+
+    .rekap-seragam-bar {
+      background: #ffffff;
+      border: 1px solid #d1e7dd;
+      border-radius: 14px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #064e3b;
+    }
+    .rs-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .rs-chip {
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #065f46;
+    }
+
+    .verif-tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .verif-tools-row input {
+      flex: 1;
+      min-width: 170px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+    .verif-tools-row input:focus { border-color: #059669; }
+    .btn-scan-qr {
+      border: none;
+      padding: 10px 14px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+      color: #022c22;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qr-scanner-panel {
+      display: none;
+      background: #022c22;
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 12px;
+      color: #ffffff;
+      border: 1.5px solid var(--gold-400);
+    }
+    .qr-scanner-panel.open { display: block; }
+    .qr-cam-box {
+      width: 100%;
+      max-width: 340px;
+      margin: 8px auto 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000000;
+    }
+    .qr-cam-box video { width: 100%; display: block; border-radius: 12px; }
+
+    .verif-filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .vf-chip {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .vf-chip.active { background: #065f46; border-color: #065f46; color: #fde047; }
+
+    .verif-list-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .verif-item-card {
+      background: #ffffff;
+      border: 1.5px solid #d1e7dd;
+      border-radius: 18px;
+      padding: 13px;
+      box-shadow: 0 6px 16px -12px rgba(2, 44, 34, 0.16);
+    }
+    .vi-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      margin-bottom: 10px;
+    }
+    .vi-foto {
+      width: 48px;
+      height: 62px;
+      border-radius: 10px;
+      border: 1.5px solid #059669;
+      background: #ecfdf5;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .vi-foto img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .vi-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
+    }
+    .vi-tag {
+      padding: 2.5px 7px;
+      border-radius: 7px;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .vi-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin: 9px 0;
+    }
+    .vi-controls select, .vi-controls input {
+      width: 100%;
+      padding: 8.5px 10px;
+      border-radius: 11px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+      outline: none;
+    }
+    .vi-controls select:focus, .vi-controls input:focus { border-color: #059669; background: #ffffff; }
+    .vi-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .vi-btn {
+      flex: 1;
+      min-width: 92px;
+      padding: 8.5px 9px;
+      border-radius: 11px;
+      border: none;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .vi-btn.save  { background: linear-gradient(135deg, #065f46, #047857); color: #fde047; }
+    .vi-btn.drive { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .vi-btn.wa    { background: #16a34a; color: #ffffff; }
+    .vi-btn.pdf   { background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; }
+    .vi-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    /* ================= DESKTOP / KOMPUTER ENHANCEMENT (>= 820px) =================
+       (Tampilan HP / Mobile < 820px TETAP 100% UTUH SEPERTI SEMULA!)
+       ============================================================================= */
+    .info-desktop-grid { display: block; }
+    .upload-cards-grid { display: block; }
+    .cek-form-row { display: block; }
+
+    @media (min-width: 820px) {
+      body { padding: 18px 20px 26px; }
+      .app-shell {
+        max-width: 980px;
+        min-height: calc(100vh - 44px);
+        border-radius: 28px;
+        padding-bottom: 98px;
+        box-shadow: 0 24px 60px -18px rgba(2, 44, 34, 0.22);
+      }
+      .app-header {
+        padding: 20px 28px 66px;
+        border-top-left-radius: 28px;
+        border-top-right-radius: 28px;
+        border-bottom-left-radius: 30px;
+        border-bottom-right-radius: 30px;
+      }
+      .app-logo { width: 50px; height: 50px; }
+      .app-brand-sub { font-size: 10.5px; }
+      .app-brand-title { font-size: 18px; }
+      .btn-top-back, .btn-top-panitia { padding: 8.5px 14px; font-size: 12px; }
+
+      .main-body {
+        padding: 0 28px;
+        margin-top: -46px;
+      }
+      .quota-card {
+        padding: 18px 22px;
+        border-radius: 24px;
+        margin-bottom: 18px;
+      }
+      .qc-title { font-size: 16.5px; }
+      .qc-sub { font-size: 12.5px; }
+      .qc-num { font-size: 22px; }
+      .qc-sisa { font-size: 13px; }
+      .qc-badge { font-size: 11px; padding: 5px 12px; }
+      .btn-pendaftar-spark { font-size: 11.5px; padding: 6.5px 14px; }
+
+      /* Tab 1 Info & Biaya: 2 Kolom Seimbang di Komputer */
+      .info-desktop-grid {
+        display: grid;
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 18px;
+        align-items: start;
+      }
+      .app-card { padding: 20px 22px; border-radius: 24px; margin-bottom: 16px; }
+      .sec-title { font-size: 16px; }
+      .kc-head { font-size: 13.5px; }
+      .kc-item { font-size: 12.5px; }
+      .kc-total { font-size: 13px; }
+      .fee-name { font-size: 13.5px; }
+      .fee-price { font-size: 14px; }
+      .ms-item h4 { font-size: 13px; }
+      .ms-item p { font-size: 12px; }
+
+      /* Tab 2 Formulir: Stepper Horizontal & Upload 2x2 di Komputer */
+      .fee-cta-banner { padding: 15px 20px; }
+      .fcb-title { font-size: 14.5px; }
+      .fcb-sub { font-size: 12px; }
+      .fcb-pill { font-size: 12px; padding: 9px 15px; }
+
+      .stepper-bar { gap: 12px; margin-bottom: 20px; }
+      .st-pill {
+        flex-direction: row;
+        justify-content: center;
+        gap: 9px;
+        padding: 12px 14px;
+        font-size: 13px;
+      }
+      .row-2 { gap: 14px; }
+      .upload-cards-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .upload-card { margin-bottom: 0; padding: 14px; }
+      .uc-prev { height: 132px; }
+
+      /* Tab 3 Cek Status: Bar Pencarian Sebaris di Komputer */
+      .cek-form-row {
+        display: flex;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .cek-form-row .field { flex: 1; margin-bottom: 0; }
+      .cek-form-row .btn-app-primary { width: auto; padding: 0 24px; white-space: nowrap; }
+
+      /* Floating Dock Bawah Ramping di Tengah Komputer */
+      .bottom-nav {
+        bottom: 16px;
+        max-width: 440px;
+        border-radius: 999px;
+        border: 1.5px solid #cce3d8;
+        padding: 7px 10px;
+        box-shadow: 0 16px 36px rgba(2, 44, 34, 0.18);
+      }
+      .bnav-btn { border-radius: 999px; flex-direction: row; gap: 7px; padding: 10px 8px; font-size: 12.5px; }
+      .bnav-btn svg { width: 18px; height: 18px; }
+
+      /* Modal Data Pendaftar & Verifikator lebih lega di Komputer */
+      .sheet-modal-card { max-width: 680px; }
+      .verif-list-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    }
+
+    @media (max-width: 620px) {
+      .verif-stats-grid { grid-template-columns: repeat(3, 1fr); }
+      .vi-controls { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 390px) {
       .kostum-grid, .row-2, .dates-strip { grid-template-columns: 1fr; }
       .wiz-nav { grid-template-columns: 1fr; }
@@ -1183,7 +1735,7 @@
             <div class="app-brand-title">MTs ITTIFAQ PINGGIR</div>
           </div>
         </a>
-        <a href="index.html" class="btn-top-back">&larr; Web</a>
+        <div class="topbar-actions"><button type="button" class="btn-top-panitia" onclick="bukaGerbangPanitia_()" title="Verifikator Panitia SPMB">🔒 Panitia</button><a href="index.html" class="btn-top-back">&larr; Web</a></div>
       </div>
     </header>
 
@@ -1195,7 +1747,14 @@
             <div class="qc-title">Penerimaan Murid Baru Kelas VII</div>
             <div class="qc-sub" id="qSubLabel">Gelombang I • Kuota Daya Tampung</div>
           </div>
-          <span class="qc-badge" id="qStatusPill">Dibuka</span>
+          <div class="qc-right-stack">
+            <span class="qc-badge" id="qStatusPill">Dibuka</span>
+            <button type="button" class="btn-pendaftar-spark" onclick="bukaModalDataPendaftar_()">
+              <span class="spark-star">✨</span>
+              <span>PENDAFTAR</span>
+              <span class="spark-cnt" id="badgeMiniPendaftar">0</span>
+            </button>
+          </div>
         </div>
         <div class="qc-bar-row">
           <div class="qc-num"><span id="qTerdaftar">0</span> <small>/ <b id="qKuota">40</b> Kursi</small></div>
@@ -1208,142 +1767,126 @@
            TAB 1: INFO & RINCIAN BIAYA (PENGANTAR SEBELUM ISI DATA)
            ================================================================ -->
       <section class="tab-view active" id="view-info">
-
-        <!-- Jadwal Penting: Tanggal Terakhir Pendaftaran & Daftar Ulang -->
-        <div class="dates-strip">
-          <div class="date-pill-card">
-            <div class="dp-ico">⏳</div>
-            <div>
-              <div class="dp-lbl">Batas Akhir Daftar</div>
-              <div class="dp-val" id="infoTglAkhirDaftar">10 Juli 2027</div>
-            </div>
-          </div>
-          <div class="date-pill-card du">
-            <div class="dp-ico">📌</div>
-            <div>
-              <div class="dp-lbl">Jadwal Daftar Ulang</div>
-              <div class="dp-val" id="infoTglDaftarUlang">12 – 15 Juli 2027</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Kartu Rincian & Total Biaya Per Jenis Kelamin -->
-        <div class="app-card">
-          <div class="sec-title-row">
-            <h2 class="sec-title">Total Biaya Pendaftaran</h2>
-            <span class="sec-pill">Per Jenis Kelamin</span>
-          </div>
-
-          <div class="kostum-grid" style="margin-top:0;">
-            <!-- Laki-laki -->
-            <div class="kostum-card">
-              <div class="kc-head"><span>👦</span><span>Laki-laki</span></div>
-              <div class="kc-item"><span>Formulir</span><b id="feeFormL">-</b></div>
-              <div class="kc-item"><span>Pembangunan</span><b id="feePembL">-</b></div>
-              <div class="kc-item"><span>Baju Melayu</span><b id="feeMelayuL">-</b></div>
-              <div class="kc-item"><span>Baju Olahraga</span><b id="feeOlahL">-</b></div>
-              <div class="kc-total"><span>Total Masuk</span><span id="feeTotMasukL">-</span></div>
-            </div>
-
-            <!-- Perempuan -->
-            <div class="kostum-card putri">
-              <div class="kc-head"><span>👧</span><span>Perempuan</span></div>
-              <div class="kc-item"><span>Formulir</span><b id="feeFormP">-</b></div>
-              <div class="kc-item"><span>Pembangunan</span><b id="feePembP">-</b></div>
-              <div class="kc-item"><span>Baju Melayu</span><b id="feeMelayuP">-</b></div>
-              <div class="kc-item"><span>Baju Olahraga</span><b id="feeOlahP">-</b></div>
-              <div class="kc-item"><span>Jilbab</span><b id="feeJilbabP">-</b></div>
-              <div class="kc-total"><span>Total Masuk</span><span id="feeTotMasukP">-</span></div>
-            </div>
-          </div>
-
-          <!-- SPP Bulanan terpisah jelas -->
-          <div class="fee-list" style="margin-top:10px;">
-            <div class="fee-row">
-              <div class="fee-left">
-                <div class="fee-ico">📅</div>
+        <div class="info-desktop-grid">
+          <!-- KOLOM KIRI (DESKTOP) / BAGIAN ATAS (HP): JADWAL & TOTAL BIAYA -->
+          <div>
+            <!-- Jadwal Penting: Tanggal Terakhir Pendaftaran & Daftar Ulang -->
+            <div class="dates-strip">
+              <div class="date-pill-card">
+                <div class="dp-ico">⏳</div>
                 <div>
-                  <div class="fee-name">SPP Bulanan</div>
-                  <div class="fee-sub">Iuran rutin pendidikan per bulan</div>
+                  <div class="dp-lbl">Batas Akhir Daftar</div>
+                  <div class="dp-val" id="infoTglAkhirDaftar">10 Juli 2027</div>
                 </div>
               </div>
-              <div class="fee-price" id="feeSpp">Rp 50.000 / bln</div>
+              <div class="date-pill-card du">
+                <div class="dp-ico">📌</div>
+                <div>
+                  <div class="dp-lbl">Jadwal Daftar Ulang</div>
+                  <div class="dp-val" id="infoTglDaftarUlang">12 – 15 Juli 2027</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kartu Rincian & Total Biaya Per Jenis Kelamin -->
+            <div class="app-card">
+              <div class="sec-title-row">
+                <h2 class="sec-title">Total Biaya Pendaftaran</h2>
+                <span class="sec-pill">Per Jenis Kelamin</span>
+              </div>
+
+              <div class="kostum-grid" style="margin-top:0;">
+                <!-- Laki-laki -->
+                <div class="kostum-card">
+                  <div class="kc-head"><span>👦</span><span>Laki-laki</span></div>
+                  <div class="kc-item"><span>Formulir</span><b id="feeFormL">-</b></div>
+                  <div class="kc-item"><span>Pembangunan</span><b id="feePembL">-</b></div>
+                  <div class="kc-item"><span>Baju Melayu</span><b id="feeMelayuL">-</b></div>
+                  <div class="kc-item"><span>Baju Olahraga</span><b id="feeOlahL">-</b></div>
+                  <div class="kc-total"><span>Total Masuk</span><span id="feeTotMasukL">-</span></div>
+                </div>
+
+                <!-- Perempuan -->
+                <div class="kostum-card putri">
+                  <div class="kc-head"><span>👧</span><span>Perempuan</span></div>
+                  <div class="kc-item"><span>Formulir</span><b id="feeFormP">-</b></div>
+                  <div class="kc-item"><span>Pembangunan</span><b id="feePembP">-</b></div>
+                  <div class="kc-item"><span>Baju Melayu</span><b id="feeMelayuP">-</b></div>
+                  <div class="kc-item"><span>Baju Olahraga</span><b id="feeOlahP">-</b></div>
+                  <div class="kc-item"><span>Jilbab</span><b id="feeJilbabP">-</b></div>
+                  <div class="kc-total"><span>Total Masuk</span><span id="feeTotMasukP">-</span></div>
+                </div>
+              </div>
+
+              <!-- SPP Bulanan terpisah jelas -->
+              <div class="fee-list" style="margin-top:10px;">
+                <div class="fee-row">
+                  <div class="fee-left">
+                    <div class="fee-ico">📅</div>
+                    <div>
+                      <div class="fee-name">SPP Bulanan</div>
+                      <div class="fee-sub">Iuran rutin pendidikan per bulan</div>
+                    </div>
+                  </div>
+                  <div class="fee-price" id="feeSpp">Rp 50.000 / bln</div>
+                </div>
+              </div>
+
+              <div class="fee-note-bar" id="boxCatatanBiaya">
+                Pembayaran biaya pendaftaran (Formulir, Pembangunan, dan Paket Kostum) dilakukan saat verifikasi berkas &amp; daftar ulang di Sekretariat MTs Ittifaq Pinggir (Senin–Sabtu, 07.30–13.30 WIB).
+              </div>
             </div>
           </div>
 
-          <div class="fee-note-bar" id="boxCatatanBiaya">
-            Pembayaran biaya pendaftaran (Formulir, Pembangunan, dan Paket Kostum) dilakukan saat verifikasi berkas &amp; daftar ulang di Sekretariat MTs Ittifaq Pinggir (Senin–Sabtu, 07.30–13.30 WIB).
+          <!-- KOLOM KANAN (DESKTOP) / BAGIAN BAWAH (HP): ALUR & SYARAT WAJIB -> TOMBOL ISI FORMULIR -->
+          <div>
+            <div class="app-card">
+              <div class="sec-title-row">
+                <h2 class="sec-title">Alur &amp; Syarat Berkas Wajib</h2>
+                <span class="sec-pill">4 Berkas</span>
+              </div>
+              <div class="mini-steps" style="margin-bottom:12px;">
+                <div class="ms-item">
+                  <span class="ms-num">1</span>
+                  <h4>Isi Biodata</h4>
+                  <p>Data murid &amp; orang tua di tab Daftar.</p>
+                </div>
+                <div class="ms-item">
+                  <span class="ms-num">2</span>
+                  <h4>Foto Berkas</h4>
+                  <p>Bisa jepret kamera langsung atau galeri.</p>
+                </div>
+                <div class="ms-item">
+                  <span class="ms-num">3</span>
+                  <h4>Bukti QR</h4>
+                  <p>Bukti PDF + QR Code terbit otomatis.</p>
+                </div>
+                <div class="ms-item">
+                  <span class="ms-num">4</span>
+                  <h4>Daftar Ulang</h4>
+                  <p>Bawa bukti &amp; administrasi ke madrasah.</p>
+                </div>
+              </div>
+
+              <div class="syarat-chips">
+                <span class="sy-chip wajib">✓ Pas Foto 3×4 (Wajib)</span>
+                <span class="sy-chip wajib">✓ Kartu Keluarga (Wajib)</span>
+                <span class="sy-chip wajib">✓ Akta Kelahiran (Wajib)</span>
+                <span class="sy-chip wajib">✓ SKL / Surat Keterangan Lulus (Wajib)</span>
+              </div>
+            </div>
+
+            <!-- Tombol Aksi Utama diletakkan tepat di akhir setelah melihat Alur & Syarat Wajib -->
+            <button type="button" class="btn-app-primary" onclick="mulaiIsiFormulirDariInfo_()">
+              <span>Saya Faham &amp; Isi Formulir</span>
+              <span>&rarr;</span>
+            </button>
+
+            <a id="btnWaSpmbInfo" href="index.html#kontak" class="btn-app-outline" style="margin-top:9px;">
+              💬 Tanya Panitia SPMB via WhatsApp
+            </a>
           </div>
         </div>
-
-        <!-- Tombol Aksi Utama Masuk Formulir -->
-        <button type="button" class="btn-app-primary" style="margin-bottom:12px;" onclick="mulaiIsiFormulirDariInfo_()">
-          <span>Saya Paham &amp; Mulai Isi Formulir</span>
-          <span>&rarr;</span>
-        </button>
-
-        <!-- Kartu Daftar Pendaftar & Status (Urut Abjad A-Z + Unduh Bukti DITERIMA) -->
-        <div class="app-card" id="cardDaftarPublik">
-          <div class="sec-title-row">
-            <h2 class="sec-title">Daftar Pendaftar (A–Z)</h2>
-            <span class="sec-pill" id="badgeTotalPendaftar">0 Pendaftar</span>
-          </div>
-          <div style="font-size:11.5px;color:#475569;font-weight:600;line-height:1.45;margin:-6px 0 10px;">
-            Diurutkan sesuai abjad. Pendaftar berstatus <b style="color:#047857;">DITERIMA</b> dapat langsung mengunduh &amp; mencetak bukti untuk dibawa saat daftar ulang.
-          </div>
-
-          <div class="pub-search-row">
-            <input type="text" id="inpCariDaftarPublik" placeholder="Cari nama pendaftar / asal sekolah..." oninput="renderDaftarPublik_()" />
-            <button type="button" class="btn-pub-ref" id="btnRefDaftarPublik" onclick="muatInfoSpmbLive_(true)" title="Segarkan Daftar">&#8635;</button>
-          </div>
-
-          <div class="pub-list-scroll" id="wadahDaftarPublik">
-            <div style="padding:18px 12px;text-align:center;color:#64748b;font-size:12px;font-weight:600;">
-              Memuat daftar pendaftar...
-            </div>
-          </div>
-        </div>
-
-        <!-- Kartu Alur & Syarat Berkas (SKL Wajib) -->
-        <div class="app-card">
-          <div class="sec-title-row">
-            <h2 class="sec-title">Alur &amp; Syarat Berkas Wajib</h2>
-            <span class="sec-pill">4 Berkas</span>
-          </div>
-          <div class="mini-steps" style="margin-bottom:12px;">
-            <div class="ms-item">
-              <span class="ms-num">1</span>
-              <h4>Isi Biodata</h4>
-              <p>Data murid &amp; orang tua di tab Daftar.</p>
-            </div>
-            <div class="ms-item">
-              <span class="ms-num">2</span>
-              <h4>Foto Berkas</h4>
-              <p>Bisa jepret kamera langsung atau galeri.</p>
-            </div>
-            <div class="ms-item">
-              <span class="ms-num">3</span>
-              <h4>Bukti QR</h4>
-              <p>Bukti PDF + QR Code terbit otomatis.</p>
-            </div>
-            <div class="ms-item">
-              <span class="ms-num">4</span>
-              <h4>Daftar Ulang</h4>
-              <p>Bawa bukti &amp; administrasi ke madrasah.</p>
-            </div>
-          </div>
-
-          <div class="syarat-chips">
-            <span class="sy-chip wajib">✓ Pas Foto 3×4 (Wajib)</span>
-            <span class="sy-chip wajib">✓ Kartu Keluarga (Wajib)</span>
-            <span class="sy-chip wajib">✓ Akta Kelahiran (Wajib)</span>
-            <span class="sy-chip wajib">✓ SKL / Surat Keterangan Lulus (Wajib)</span>
-          </div>
-        </div>
-
-        <a id="btnWaSpmbInfo" href="index.html#kontak" class="btn-app-outline">
-          💬 Tanya Panitia SPMB via WhatsApp
-        </a>
       </section>
 
       <!-- ================================================================
@@ -1484,6 +2027,7 @@
                 Belum punya file scan? Tekan <b>📷 Foto Kamera</b> untuk memotret berkas langsung. Semua foto otomatis dikompresi ringan (±250 KB).
               </div>
 
+              <div class="upload-cards-grid">
               <!-- 1. Pas Foto -->
               <div class="upload-card" id="ucFoto">
                 <div class="uc-top">
@@ -1560,6 +2104,8 @@
                 </div>
               </div>
 
+              </div>
+
               <label class="agree-row">
                 <input type="checkbox" id="chkSetuju" required />
                 <span>Saya menyatakan biodata &amp; berkas yang diunggah benar serta telah memahami rincian biaya pendaftaran MTs Ittifaq Pinggir.</span>
@@ -1586,7 +2132,7 @@
           <p style="margin:0 0 12px;font-size:12.5px;color:#475569;line-height:1.5;">
             Ketik <b>Nomor Registrasi</b> (misal <code>PMBM-2027-001</code>) atau <b>NISN 10 digit</b> calon murid untuk melihat status verifikasi &amp; mencetak ulang bukti.
           </p>
-          <form onsubmit="cariStatusPendaftaran_(event)">
+          <form class="cek-form-row" onsubmit="cariStatusPendaftaran_(event)">
             <div class="field">
               <input type="text" id="inpCariStatus" placeholder="Nomor Registrasi atau NISN..." required />
             </div>
@@ -1699,6 +2245,150 @@
             <div>Pinggir, <span id="bkTglCetak">-</span><br/>Panitia SPMB,</div>
             <div class="bk-sign-line"></div>
             <div style="font-weight:800;">( ................................ )</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL DATA PENDAFTAR PUBLIK (A–Z) ================= -->
+  <div class="modal-backdrop" id="modalDataPendaftar" onclick="if(event.target===this) tutupModalDataPendaftar_()">
+    <div class="sheet-modal-card">
+      <div class="sheet-modal-head">
+        <div>
+          <h3 class="smh-title">Data Pendaftar (A–Z)</h3>
+          <p class="smh-sub" id="badgeTotalPendaftar">0 Pendaftar Tercatat • Diurutkan Sesuai Abjad</p>
+        </div>
+        <button type="button" class="btn-modal-x" onclick="tutupModalDataPendaftar_()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-modal-body">
+        <div style="font-size:11.5px;color:#334155;font-weight:600;line-height:1.45;margin-bottom:10px;padding:9px 11px;border-radius:12px;background:#ecfdf5;border:1px solid #a7f3d0;">
+          Pendaftar berstatus <b style="color:#047857;">DITERIMA</b> dapat langsung menekan tombol <b>🖨️ Unduh Bukti</b> untuk dicetak dan dibawa saat daftar ulang.
+        </div>
+
+        <div class="pub-search-row">
+          <input type="text" id="inpCariDaftarPublik" placeholder="Cari nama pendaftar / asal sekolah..." oninput="renderDaftarPublik_()" />
+          <button type="button" class="btn-pub-ref" id="btnRefDaftarPublik" onclick="muatInfoSpmbLive_(true)" title="Segarkan Data">&#8635;</button>
+        </div>
+
+        <div class="pub-list-scroll" id="wadahDaftarPublik" style="max-height:58dvh;">
+          <div style="padding:18px 12px;text-align:center;color:#64748b;font-size:12px;font-weight:600;">
+            Memuat data pendaftar...
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL PIN VERIFIKATOR PANITIA ================= -->
+  <div class="modal-backdrop" id="modalPinPanitia" onclick="if(event.target===this) tutupModalPinPanitia_()">
+    <div class="pin-modal-card">
+      <div class="sheet-modal-head">
+        <div>
+          <h3 class="smh-title">🔒 Akses Panitia SPMB</h3>
+          <p class="smh-sub">Masukkan PIN Panitia untuk membuka Verifikator</p>
+        </div>
+        <button type="button" class="btn-modal-x" onclick="tutupModalPinPanitia_()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="pin-body">
+        <div id="errPinPanitia" class="err-box" style="text-align:left;"></div>
+        <input
+          type="password"
+          id="inpPinPanitia"
+          class="pin-input-display"
+          inputmode="numeric"
+          maxlength="8"
+          placeholder="••••••"
+          oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+          onkeydown="if(event.key==='Enter'){ event.preventDefault(); verifikasiMasukPanitia_(); }"
+        />
+        <div class="pin-keypad">
+          <button type="button" class="pk-btn" onclick="tekanKeypadPin_('1')">1</button>
+          <button type="button" class="pk-btn" onclick="tekanKeypadPin_('2')">2</button>
+          <button type="button" class="pk-btn" onclick="tekanKeypadPin_('3')">3</button>
+          <button type="button" class="pk-btn" onclick="tekanKeypadPin_('4')">4</button>
+          <button type="button" class="pk-btn" onclick="tekanKeypadPin_('5')">5</button>
+          <button type="button" class="pk-btn" onclick="tekanKeypadPin_('6')">6</button>
+          <button type="button" class="pk-btn" onclick="tekanKeypadPin_('7')">7</button>
+          <button type="button" class="pk-btn" onclick="tekanKeypadPin_('8')">8</button>
+          <button type="button" class="pk-btn" onclick="tekanKeypadPin_('9')">9</button>
+          <button type="button" class="pk-btn fn" onclick="hapusKeypadPin_()">⌫ Hapus</button>
+          <button type="button" class="pk-btn" onclick="tekanKeypadPin_('0')">0</button>
+          <button type="button" class="pk-btn go" id="btnMasukPin" onclick="verifikasiMasukPanitia_()">Masuk ✓</button>
+        </div>
+        <div style="font-size:11px;color:#64748b;font-weight:600;">
+          PIN diatur pada baris <code>PIN_PANITIA</code> di sheet <b>SPMB_Pengaturan</b>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL HALAMAN MINI VERIFIKATOR PANITIA ================= -->
+  <div class="modal-backdrop" id="modalVerifikatorPanitia">
+    <div class="verif-modal-card">
+      <div class="sheet-modal-head">
+        <div>
+          <h3 class="smh-title">🛡️ Mini Verifikator Panitia</h3>
+          <p class="smh-sub">Cek berkas Drive, ubah status verifikasi &amp; kirim WA orang tua</p>
+        </div>
+        <div class="verif-head-actions">
+          <button type="button" class="btn-vh-mini" id="btnRefVerif" onclick="muatDataVerifikator_(true)">&#8635; Segarkan</button>
+          <button type="button" class="btn-vh-mini lock" onclick="kunciSesiPanitia_()">🔒 Kunci</button>
+          <button type="button" class="btn-modal-x" onclick="tutupModalVerifikator_()" aria-label="Tutup">&times;</button>
+        </div>
+      </div>
+
+      <div class="sheet-modal-body">
+        <!-- Ringkasan Status -->
+        <div class="verif-stats-grid">
+          <div class="vs-box"><div class="vs-num" id="vsTotal">0</div><div class="vs-lbl">Total</div></div>
+          <div class="vs-box"><div class="vs-num" id="vsMenunggu" style="color:#b45309;">0</div><div class="vs-lbl">Menunggu</div></div>
+          <div class="vs-box"><div class="vs-num" id="vsVerif" style="color:#0369a1;">0</div><div class="vs-lbl">Terverif</div></div>
+          <div class="vs-box"><div class="vs-num" id="vsDiterima" style="color:#047857;">0</div><div class="vs-lbl">Diterima</div></div>
+          <div class="vs-box"><div class="vs-num" id="vsCadangan" style="color:#7e22ce;">0</div><div class="vs-lbl">Cadangan</div></div>
+        </div>
+
+        <!-- Rekap Putra/Putri & Ukuran Seragam untuk Bendahara/Konveksi -->
+        <div class="rekap-seragam-bar">
+          <span id="vsGenderTxt">👦 Putra: 0 • 👧 Putri: 0</span>
+          <div class="rs-chips" id="vsSeragamChips">
+            <span class="rs-chip">S: 0</span>
+            <span class="rs-chip">M: 0</span>
+            <span class="rs-chip">L: 0</span>
+            <span class="rs-chip">XL: 0</span>
+            <span class="rs-chip">XXL: 0</span>
+          </div>
+        </div>
+
+        <!-- Pencarian & Scan QR Bukti -->
+        <div class="verif-tools-row">
+          <input type="text" id="inpCariVerif" placeholder="Cari nama, No. Reg, NISN, asal sekolah..." oninput="renderDaftarVerifikator_()" />
+          <button type="button" class="btn-scan-qr" id="btnToggleQrScan" onclick="toggleScannerQrPanitia_()">📷 Scan QR Bukti</button>
+        </div>
+
+        <!-- Panel Kamera Scanner QR -->
+        <div class="qr-scanner-panel" id="panelQrScanner">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div style="font-size:12px;font-weight:800;color:#fde047;">📷 Arahkan kamera ke QR Code pada Bukti Pendaftaran</div>
+            <button type="button" class="btn-vh-mini lock" onclick="hentikanScannerQrPanitia_()">Tutup Kamera</button>
+          </div>
+          <div id="qrCamContainer" class="qr-cam-box"></div>
+          <div id="qrScanHint" style="font-size:11px;color:#d1fae5;text-align:center;margin-top:6px;">Menyiapkan kamera...</div>
+        </div>
+
+        <!-- Filter Status -->
+        <div class="verif-filter-chips" id="verifFilterChips">
+          <button type="button" class="vf-chip active" onclick="pilihFilterVerif_('SEMUA', this)">Semua</button>
+          <button type="button" class="vf-chip" onclick="pilihFilterVerif_('MENUNGGU VERIFIKASI', this)">Menunggu</button>
+          <button type="button" class="vf-chip" onclick="pilihFilterVerif_('TERVERIFIKASI', this)">Terverifikasi</button>
+          <button type="button" class="vf-chip" onclick="pilihFilterVerif_('DITERIMA', this)">Diterima</button>
+          <button type="button" class="vf-chip" onclick="pilihFilterVerif_('CADANGAN', this)">Cadangan</button>
+        </div>
+
+        <!-- Daftar Kartu Verifikasi -->
+        <div class="verif-list-grid" id="wadahListVerifikator">
+          <div class="app-card" style="text-align:center;color:#64748b;font-size:12.5px;font-weight:600;">
+            Memuat data pendaftar...
           </div>
         </div>
       </div>
@@ -2269,7 +2959,9 @@
         return String(a.nama || '').localeCompare(String(b.nama || ''), 'id');
       });
 
-      if (badge) badge.textContent = urut.length + ' Pendaftar';
+      if (badge) badge.textContent = urut.length + ' Pendaftar Tercatat • Diurutkan Sesuai Abjad';
+      const miniB = document.getElementById('badgeMiniPendaftar');
+      if (miniB) miniB.textContent = urut.length;
 
       const tampil = urut.filter(function(item) {
         if (!q) return true;
@@ -2343,6 +3035,8 @@
 
       document.getElementById('spmbTaBadge').textContent = 'SPMB • TA ' + (infoSpmbAktif.tahunAjaran || CONFIG_SPMB.TA_DEFAULT);
       document.getElementById('qTerdaftar').textContent  = terd;
+      const miniCnt = document.getElementById('badgeMiniPendaftar');
+      if (miniCnt && !Array.isArray(infoSpmbAktif.pendaftar)) miniCnt.textContent = terd;
       document.getElementById('qKuota').textContent      = kuota;
       document.getElementById('qFill').style.width       = pct + '%';
       document.getElementById('qSubLabel').textContent   = (infoSpmbAktif.gelombang || 'Gelombang I')
@@ -2421,9 +3115,465 @@
         });
     }
 
+    function tutupSemuaModalSpmb_() {
+      tutupModalBukti_();
+      tutupModalDataPendaftar_();
+      tutupModalPinPanitia_();
+      tutupModalVerifikator_();
+    }
+
     document.addEventListener('keydown', function(ev) {
-      if (ev.key === 'Escape') tutupModalBukti_();
+      if (ev.key === 'Escape') tutupSemuaModalSpmb_();
     });
+
+    // ================= MODAL DATA PENDAFTAR PUBLIK =================
+    function bukaModalDataPendaftar_() {
+      renderDaftarPublik_();
+      document.getElementById('modalDataPendaftar').classList.add('open');
+      document.documentElement.classList.add('modal-open');
+      if (isApiSpmbSiap_() && !daftarPublikAktif.length) {
+        muatInfoSpmbLive_(false);
+      }
+    }
+
+    function tutupModalDataPendaftar_() {
+      const el = document.getElementById('modalDataPendaftar');
+      if (el) el.classList.remove('open');
+      if (!document.querySelector('.modal-backdrop.open')) {
+        document.documentElement.classList.remove('modal-open');
+      }
+    }
+
+    // ================= MINI VERIFIKATOR PANITIA (TERKUNCI PIN) =================
+    const KEY_PIN_SESI = 'SPMB_PIN_PANITIA_MTI_V1';
+    let dataVerifikatorList = [];
+    let filterVerifAktif = 'SEMUA';
+    let verifJadwalDu = '12 – 15 Juli 2027';
+    let qrStreamAktif = null;
+    let qrLoopTimer = null;
+    let html5QrObj = null;
+    let html5QrLibPromise = null;
+
+    function bukaGerbangPanitia_() {
+      if (!isApiSpmbSiap_()) {
+        showToast_('Server SPMB belum ditautkan.');
+        return;
+      }
+      const pinTersimpan = sessionStorage.getItem(KEY_PIN_SESI) || '';
+      if (pinTersimpan) {
+        bukaModalVerifikator_();
+        muatDataVerifikator_(false);
+        return;
+      }
+      document.getElementById('errPinPanitia').style.display = 'none';
+      document.getElementById('inpPinPanitia').value = '';
+      document.getElementById('modalPinPanitia').classList.add('open');
+      document.documentElement.classList.add('modal-open');
+      setTimeout(function() {
+        const ip = document.getElementById('inpPinPanitia');
+        if (ip && window.innerWidth >= 820) ip.focus();
+      }, 100);
+    }
+
+    function tutupModalPinPanitia_() {
+      const el = document.getElementById('modalPinPanitia');
+      if (el) el.classList.remove('open');
+      if (!document.querySelector('.modal-backdrop.open')) {
+        document.documentElement.classList.remove('modal-open');
+      }
+    }
+
+    function tekanKeypadPin_(digit) {
+      const inp = document.getElementById('inpPinPanitia');
+      if (!inp || inp.value.length >= 8) return;
+      inp.value += digit;
+    }
+
+    function hapusKeypadPin_() {
+      const inp = document.getElementById('inpPinPanitia');
+      if (!inp) return;
+      inp.value = inp.value.slice(0, -1);
+    }
+
+    async function verifikasiMasukPanitia_() {
+      const inp = document.getElementById('inpPinPanitia');
+      const errBox = document.getElementById('errPinPanitia');
+      const btn = document.getElementById('btnMasukPin');
+      const pin = String((inp && inp.value) || '').trim();
+      errBox.style.display = 'none';
+
+      if (pin.length < 4) {
+        errBox.textContent = 'Masukkan minimal 4 digit PIN Panitia.';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = '⏳...';
+      try {
+        const ok = await muatDataVerifikatorDenganPin_(pin);
+        if (!ok.success) {
+          errBox.textContent = ok.message || 'PIN Panitia salah.';
+          errBox.style.display = 'block';
+          if (inp) inp.value = '';
+          return;
+        }
+        sessionStorage.setItem(KEY_PIN_SESI, pin);
+        tutupModalPinPanitia_();
+        bukaModalVerifikator_();
+        terapkanDataVerifikatorUI_(ok.data);
+        showToast_('Mode Verifikator Panitia aktif.');
+      } catch (err) {
+        errBox.textContent = err.message || 'Gagal menghubungi server Verifikator.';
+        errBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Masuk ✓';
+      }
+    }
+
+    async function muatDataVerifikatorDenganPin_(pin) {
+      const postUrl = CONFIG_SPMB.URL_API_GAS + (CONFIG_SPMB.URL_API_GAS.indexOf('?') > -1 ? '&' : '?') + 'api=spmb_panitia_list';
+      const res = await fetch(postUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ api: 'spmb_panitia_list', pin: pin })
+      });
+      return await res.json();
+    }
+
+    function bukaModalVerifikator_() {
+      document.getElementById('modalVerifikatorPanitia').classList.add('open');
+      document.documentElement.classList.add('modal-open');
+    }
+
+    function tutupModalVerifikator_() {
+      hentikanScannerQrPanitia_();
+      const el = document.getElementById('modalVerifikatorPanitia');
+      if (el) el.classList.remove('open');
+      if (!document.querySelector('.modal-backdrop.open')) {
+        document.documentElement.classList.remove('modal-open');
+      }
+    }
+
+    function kunciSesiPanitia_() {
+      sessionStorage.removeItem(KEY_PIN_SESI);
+      dataVerifikatorList = [];
+      tutupModalVerifikator_();
+      showToast_('Panel Verifikator Panitia telah dikunci.');
+    }
+
+    async function muatDataVerifikator_(tampilNotif) {
+      const pin = sessionStorage.getItem(KEY_PIN_SESI) || '';
+      if (!pin) {
+        tutupModalVerifikator_();
+        bukaGerbangPanitia_();
+        return;
+      }
+      const btn = document.getElementById('btnRefVerif');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳...'; }
+      try {
+        const res = await muatDataVerifikatorDenganPin_(pin);
+        if (!res || !res.success || !res.data) {
+          if (/pin panitia/i.test((res && res.message) || '')) {
+            sessionStorage.removeItem(KEY_PIN_SESI);
+            tutupModalVerifikator_();
+            showToast_('Sesi PIN berubah. Silakan masuk ulang.');
+            return;
+          }
+          throw new Error((res && res.message) || 'Gagal memuat data verifikator.');
+        }
+        terapkanDataVerifikatorUI_(res.data);
+        if (tampilNotif) showToast_('Data Verifikator berhasil disegarkan.');
+      } catch (err) {
+        showToast_(err.message || 'Gagal memuat data verifikator.');
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = '&#8635; Segarkan'; }
+      }
+    }
+
+    function terapkanDataVerifikatorUI_(data) {
+      dataVerifikatorList = Array.isArray(data.items) ? data.items : [];
+      verifJadwalDu = data.tglDaftarUlang || infoSpmbAktif.tglDaftarUlang || 'Sesuai Jadwal Madrasah';
+      const rg = data.ringkasan || {};
+      document.getElementById('vsTotal').textContent    = rg.total || 0;
+      document.getElementById('vsMenunggu').textContent = rg.menunggu || 0;
+      document.getElementById('vsVerif').textContent    = rg.terverifikasi || 0;
+      document.getElementById('vsDiterima').textContent = rg.diterima || 0;
+      document.getElementById('vsCadangan').textContent = rg.cadangan || 0;
+      document.getElementById('vsGenderTxt').textContent = '👦 Putra: ' + (rg.putra || 0) + ' • 👧 Putri: ' + (rg.putri || 0);
+
+      const sg = rg.seragam || {};
+      document.getElementById('vsSeragamChips').innerHTML = ['S', 'M', 'L', 'XL', 'XXL'].map(function(sz) {
+        return '<span class="rs-chip">' + sz + ': ' + (sg[sz] || 0) + '</span>';
+      }).join('');
+
+      renderDaftarVerifikator_();
+    }
+
+    function pilihFilterVerif_(st, btnEl) {
+      filterVerifAktif = st;
+      document.querySelectorAll('#verifFilterChips .vf-chip').forEach(function(b) { b.classList.remove('active'); });
+      if (btnEl) btnEl.classList.add('active');
+      renderDaftarVerifikator_();
+    }
+
+    function renderDaftarVerifikator_() {
+      const box = document.getElementById('wadahListVerifikator');
+      if (!box) return;
+      const q = ((document.getElementById('inpCariVerif') && document.getElementById('inpCariVerif').value) || '').toLowerCase().trim();
+
+      const tampil = dataVerifikatorList.filter(function(item) {
+        if (filterVerifAktif !== 'SEMUA' && String(item.status || '').toUpperCase() !== filterVerifAktif) return false;
+        if (!q) return true;
+        return String(item.nama || '').toLowerCase().indexOf(q) > -1
+          || String(item.noReg || '').toLowerCase().indexOf(q) > -1
+          || String(item.nisn || '').toLowerCase().indexOf(q) > -1
+          || String(item.asalSekolah || '').toLowerCase().indexOf(q) > -1;
+      });
+
+      if (!tampil.length) {
+        box.innerHTML = '<div class="app-card" style="grid-column:1/-1;text-align:center;color:#64748b;font-size:12.5px;font-weight:700;">Tidak ada pendaftar yang cocok dengan filter atau pencarian ini.</div>';
+        return;
+      }
+
+      const opsiStatus = ['MENUNGGU VERIFIKASI', 'TERVERIFIKASI', 'DITERIMA', 'CADANGAN', 'DITOLAK', 'MUNDUR'];
+      box.innerHTML = tampil.map(function(item) {
+        const regSafe = item.noReg.replace(/[^A-Za-z0-9_-]/g, '');
+        const fotoHtml = item.linkFoto
+          ? '<img src="' + esc_(item.linkFoto) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='👤'" />'
+          : '👤';
+        const optHtml = opsiStatus.map(function(st) {
+          return '<option value="' + st + '"' + (item.status === st ? ' selected' : '') + '>' + st + '</option>';
+        }).join('');
+
+        const btnDrive = item.linkFolder
+          ? '<a class="vi-btn drive" href="' + esc_(item.linkFolder) + '" target="_blank" rel="noopener noreferrer">📂 Berkas Drive</a>'
+          : '';
+
+        return '<div class="verif-item-card">'
+          + '<div class="vi-head">'
+          + '<div class="vi-foto">' + fotoHtml + '</div>'
+          + '<div style="flex:1;min-width:0;">'
+          + '<div style="font-size:13.5px;font-weight:900;color:#022c22;line-height:1.25;">' + esc_(item.nama) + '</div>'
+          + '<div style="font-size:11px;font-weight:700;color:#047857;margin-top:2px;">' + esc_(item.noReg) + ' • NISN ' + esc_(item.nisn) + '</div>'
+          + '<div class="vi-meta-tags">'
+          + '<span class="vi-tag">' + esc_(item.asalSekolah) + '</span>'
+          + '<span class="vi-tag">' + esc_(item.jk) + '</span>'
+          + '<span class="vi-tag">Seragam ' + esc_(item.ukuranSeragam) + '</span>'
+          + '<span class="vi-tag">WA ' + esc_(item.noWa || '-') + '</span>'
+          + '</div>'
+          + '</div>'
+          + '</div>'
+          + '<div class="vi-controls">'
+          + '<select id="selSt_' + regSafe + '">' + optHtml + '</select>'
+          + '<input type="text" id="inpCat_' + regSafe + '" value="' + esc_(item.catatan || '') + '" placeholder="Catatan panitia (opsional)" />'
+          + '</div>'
+          + '<div class="vi-actions">'
+          + '<button type="button" class="vi-btn save" onclick="simpanStatusPanitia_('' + esc_(item.noReg) + '', '' + regSafe + '', this)">💾 Simpan</button>'
+          + btnDrive
+          + '<button type="button" class="vi-btn wa" onclick="kirimWaStatusPanitia_('' + esc_(item.noReg) + '', '' + regSafe + '')">📲 WA Ortu</button>'
+          + '<button type="button" class="vi-btn pdf" onclick="bukaBuktiDariVerif_('' + esc_(item.noReg) + '')">🖨️ Bukti</button>'
+          + '</div>'
+          + '</div>';
+      }).join('');
+    }
+
+    async function simpanStatusPanitia_(noReg, regSafe, btnEl) {
+      const pin = sessionStorage.getItem(KEY_PIN_SESI) || '';
+      if (!pin) { bukaGerbangPanitia_(); return; }
+      const selEl = document.getElementById('selSt_' + regSafe);
+      const catEl = document.getElementById('inpCat_' + regSafe);
+      const statusBaru = selEl ? selEl.value : 'MENUNGGU VERIFIKASI';
+      const catatanBaru = catEl ? catEl.value.trim() : '';
+
+      const txtLama = btnEl ? btnEl.textContent : '';
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = '⏳...'; }
+      try {
+        const postUrl = CONFIG_SPMB.URL_API_GAS + (CONFIG_SPMB.URL_API_GAS.indexOf('?') > -1 ? '&' : '?') + 'api=spmb_panitia_update';
+        const res = await fetch(postUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            api: 'spmb_panitia_update',
+            pin: pin,
+            noReg: noReg,
+            status: statusBaru,
+            catatan: catatanBaru
+          })
+        });
+        const hasil = await res.json();
+        if (!hasil || !hasil.success) {
+          throw new Error((hasil && hasil.message) || 'Gagal menyimpan perubahan status.');
+        }
+        showToast_(hasil.message || ('Status ' + noReg + ' tersimpan.'));
+        await muatDataVerifikator_(false);
+        muatInfoSpmbLive_(false);
+      } catch (err) {
+        showToast_(err.message || 'Gagal memperbarui status.');
+      } finally {
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = txtLama; }
+      }
+    }
+
+    function kirimWaStatusPanitia_(noReg, regSafe) {
+      const item = dataVerifikatorList.find(function(x) { return x.noReg === noReg; });
+      if (!item || !item.noWa) {
+        showToast_('Nomor WhatsApp orang tua tidak tersedia.');
+        return;
+      }
+      const selEl = document.getElementById('selSt_' + regSafe);
+      const catEl = document.getElementById('inpCat_' + regSafe);
+      const st = (selEl ? selEl.value : item.status) || 'MENUNGGU VERIFIKASI';
+      const cat = (catEl ? catEl.value.trim() : item.catatan) || '';
+
+      let waNum = String(item.noWa).replace(/[^0-9]/g, '');
+      if (waNum.indexOf('0') === 0) waNum = '62' + waNum.slice(1);
+
+      let isiPesan = "Assalamu'alaikum Bapak/Ibu Orang Tua dari *" + item.nama + "* (No. Reg: *" + item.noReg + "*).
+
+"
+        + "Panitia SPMB *MTs Ittifaq Pinggir* menginformasikan bahwa status pendaftaran saat ini: *" + st + "*.";
+
+      if (st === 'DITERIMA') {
+        isiPesan += "
+
+Alhamdulillah, ananda dinyatakan *DITERIMA* sebagai calon murid baru Kelas VII. "
+          + "Silakan unduh & cetak *Bukti Pendaftaran* melalui tombol *PENDAFTAR* di laman SPMB (" + window.location.origin + window.location.pathname + ") "
+          + "dan bawa bersama kelengkapan berkas saat *Daftar Ulang (" + verifJadwalDu + ")* di Sekretariat MTs Ittifaq Pinggir.";
+      } else if (st === 'TERVERIFIKASI') {
+        isiPesan += "
+
+Berkas pendaftaran telah *TERVERIFIKASI*. Mohon menunggu pengumuman penetapan kelulusan resmi dari Panitia.";
+      } else if (st === 'CADANGAN') {
+        isiPesan += "
+
+Saat ini ananda tercatat pada *Daftar Cadangan* karena kuota utama telah terpenuhi. Panitia akan segera mengabarkan bila terdapat kursi tersedia.";
+      }
+
+      if (cat) isiPesan += "
+
+*Catatan Panitia:* " + cat;
+      isiPesan += "
+
+Terima kasih. Wassalamu'alaikum Warahmatullahi Wabarakatuh.";
+
+      window.open('https://wa.me/' + waNum + '?text=' + encodeURIComponent(isiPesan), '_blank', 'noopener,noreferrer');
+    }
+
+    function bukaBuktiDariVerif_(noReg) {
+      const item = dataVerifikatorList.find(function(x) { return x.noReg === noReg; });
+      if (!item) return;
+      tampilkanModalBukti_(item);
+    }
+
+    // ================= SCANNER QR CODE BUKTI PENDAFTARAN (PANITIA) =================
+    function pastikanHtml5QrLib_() {
+      if (typeof window.Html5Qrcode === 'function') return Promise.resolve(true);
+      if (!html5QrLibPromise) {
+        html5QrLibPromise = new Promise(function(resolve) {
+          const s = document.createElement('script');
+          s.src = 'https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';
+          s.onload = function() { resolve(true); };
+          s.onerror = function() { resolve(false); };
+          document.head.appendChild(s);
+        });
+      }
+      return html5QrLibPromise;
+    }
+
+    function terapkanHasilScanQr_(rawText) {
+      const teks = String(rawText || '').trim();
+      if (!teks) return;
+      const kodeUtama = teks.split('|')[0].trim();
+      const inp = document.getElementById('inpCariVerif');
+      if (inp) inp.value = kodeUtama;
+      // Reset filter ke SEMUA agar data langsung muncul
+      filterVerifAktif = 'SEMUA';
+      document.querySelectorAll('#verifFilterChips .vf-chip').forEach(function(b, idx) {
+        b.classList.toggle('active', idx === 0);
+      });
+      renderDaftarVerifikator_();
+      hentikanScannerQrPanitia_();
+      showToast_('QR terbaca: ' + kodeUtama);
+    }
+
+    async function toggleScannerQrPanitia_() {
+      const panel = document.getElementById('panelQrScanner');
+      if (panel.classList.contains('open')) {
+        hentikanScannerQrPanitia_();
+        return;
+      }
+      panel.classList.add('open');
+      const hint = document.getElementById('qrScanHint');
+      const box = document.getElementById('qrCamContainer');
+      hint.textContent = 'Membuka kamera belakang...';
+      box.innerHTML = '';
+
+      // Jalur 1: BarcodeDetector native (cepat & ringan di Chrome Android / POCO)
+      if ('BarcodeDetector' in window && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+          qrStreamAktif = stream;
+          const video = document.createElement('video');
+          video.setAttribute('playsinline', 'true');
+          video.srcObject = stream;
+          box.appendChild(video);
+          await video.play();
+          hint.textContent = 'Kamera aktif — arahkan ke kotak QR Bukti Pendaftaran.';
+
+          const detector = new window.BarcodeDetector({ formats: ['qr_code'] });
+          qrLoopTimer = setInterval(async function() {
+            if (!qrStreamAktif) return;
+            try {
+              const codes = await detector.detect(video);
+              if (codes && codes.length && codes[0].rawValue) {
+                terapkanHasilScanQr_(codes[0].rawValue);
+              }
+            } catch (e) {}
+          }, 350);
+          return;
+        } catch (errNative) {
+          hentikanScannerQrPanitia_();
+          panel.classList.add('open');
+        }
+      }
+
+      // Jalur 2: Fallback html5-qrcode untuk browser desktop/iOS
+      const okLib = await pastikanHtml5QrLib_();
+      if (!okLib || typeof window.Html5Qrcode !== 'function') {
+        hint.textContent = 'Kamera QR belum didukung di browser ini. Ketik No. Reg atau NISN pada kotak cari.';
+        return;
+      }
+      try {
+        box.innerHTML = '<div id="qrReaderDiv" style="width:100%;"></div>';
+        html5QrObj = new window.Html5Qrcode('qrReaderDiv');
+        await html5QrObj.start(
+          { facingMode: 'environment' },
+          { fps: 10, qrbox: { width: 220, height: 220 } },
+          function(decoded) { terapkanHasilScanQr_(decoded); },
+          function() {}
+        );
+        hint.textContent = 'Kamera aktif — arahkan ke kotak QR Bukti Pendaftaran.';
+      } catch (errCam) {
+        hint.textContent = 'Izin kamera ditolak atau kamera tidak ditemukan. Gunakan kotak pencarian manual.';
+      }
+    }
+
+    function hentikanScannerQrPanitia_() {
+      if (qrLoopTimer) { clearInterval(qrLoopTimer); qrLoopTimer = null; }
+      if (qrStreamAktif) {
+        try { qrStreamAktif.getTracks().forEach(function(t) { t.stop(); }); } catch (e) {}
+        qrStreamAktif = null;
+      }
+      if (html5QrObj) {
+        const ref = html5QrObj;
+        html5QrObj = null;
+        try { ref.stop().then(function() { ref.clear(); }).catch(function() {}); } catch (e) {}
+      }
+      const panel = document.getElementById('panelQrScanner');
+      if (panel) panel.classList.remove('open');
+    }
 
     (function inisialisasiSpmb_() {
       // ALL CAPS penuh untuk NAMA LENGKAP, TEMPAT LAHIR, ASAL SEKOLAH
