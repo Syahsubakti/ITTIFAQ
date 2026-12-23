@@ -3341,7 +3341,7 @@
       box.innerHTML = tampil.map(function(item) {
         const regSafe = item.noReg.replace(/[^A-Za-z0-9_-]/g, '');
         const fotoHtml = item.linkFoto
-          ? '<img src="' + esc_(item.linkFoto) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='👤'" />'
+          ? '<img src="' + esc_(item.linkFoto) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=\'👤\'" />'
           : '👤';
         const optHtml = opsiStatus.map(function(st) {
           return '<option value="' + st + '"' + (item.status === st ? ' selected' : '') + '>' + st + '</option>';
@@ -3370,10 +3370,10 @@
           + '<input type="text" id="inpCat_' + regSafe + '" value="' + esc_(item.catatan || '') + '" placeholder="Catatan panitia (opsional)" />'
           + '</div>'
           + '<div class="vi-actions">'
-          + '<button type="button" class="vi-btn save" onclick="simpanStatusPanitia_('' + esc_(item.noReg) + '', '' + regSafe + '', this)">💾 Simpan</button>'
+          + '<button type="button" class="vi-btn save" onclick="simpanStatusPanitia_(\'' + esc_(item.noReg) + '\', \'' + regSafe + '\', this)">💾 Simpan</button>'
           + btnDrive
-          + '<button type="button" class="vi-btn wa" onclick="kirimWaStatusPanitia_('' + esc_(item.noReg) + '', '' + regSafe + '')">📲 WA Ortu</button>'
-          + '<button type="button" class="vi-btn pdf" onclick="bukaBuktiDariVerif_('' + esc_(item.noReg) + '')">🖨️ Bukti</button>'
+          + '<button type="button" class="vi-btn wa" onclick="kirimWaStatusPanitia_(\'' + esc_(item.noReg) + '\', \'' + regSafe + '\')">📲 WA Ortu</button>'
+          + '<button type="button" class="vi-btn pdf" onclick="bukaBuktiDariVerif_(\'' + esc_(item.noReg) + '\')">🖨️ Bukti</button>'
           + '</div>'
           + '</div>';
       }).join('');
@@ -3430,33 +3430,21 @@
       let waNum = String(item.noWa).replace(/[^0-9]/g, '');
       if (waNum.indexOf('0') === 0) waNum = '62' + waNum.slice(1);
 
-      let isiPesan = "Assalamu'alaikum Bapak/Ibu Orang Tua dari *" + item.nama + "* (No. Reg: *" + item.noReg + "*).
-
-"
+      let isiPesan = "Assalamu'alaikum Bapak/Ibu Orang Tua dari *" + item.nama + "* (No. Reg: *" + item.noReg + "*).\n\n"
         + "Panitia SPMB *MTs Ittifaq Pinggir* menginformasikan bahwa status pendaftaran saat ini: *" + st + "*.";
 
       if (st === 'DITERIMA') {
-        isiPesan += "
-
-Alhamdulillah, ananda dinyatakan *DITERIMA* sebagai calon murid baru Kelas VII. "
+        isiPesan += "\n\nAlhamdulillah, ananda dinyatakan *DITERIMA* sebagai calon murid baru Kelas VII. "
           + "Silakan unduh & cetak *Bukti Pendaftaran* melalui tombol *PENDAFTAR* di laman SPMB (" + window.location.origin + window.location.pathname + ") "
           + "dan bawa bersama kelengkapan berkas saat *Daftar Ulang (" + verifJadwalDu + ")* di Sekretariat MTs Ittifaq Pinggir.";
       } else if (st === 'TERVERIFIKASI') {
-        isiPesan += "
-
-Berkas pendaftaran telah *TERVERIFIKASI*. Mohon menunggu pengumuman penetapan kelulusan resmi dari Panitia.";
+        isiPesan += "\n\nBerkas pendaftaran telah *TERVERIFIKASI*. Mohon menunggu pengumuman penetapan kelulusan resmi dari Panitia.";
       } else if (st === 'CADANGAN') {
-        isiPesan += "
-
-Saat ini ananda tercatat pada *Daftar Cadangan* karena kuota utama telah terpenuhi. Panitia akan segera mengabarkan bila terdapat kursi tersedia.";
+        isiPesan += "\n\nSaat ini ananda tercatat pada *Daftar Cadangan* karena kuota utama telah terpenuhi. Panitia akan segera mengabarkan bila terdapat kursi tersedia.";
       }
 
-      if (cat) isiPesan += "
-
-*Catatan Panitia:* " + cat;
-      isiPesan += "
-
-Terima kasih. Wassalamu'alaikum Warahmatullahi Wabarakatuh.";
+      if (cat) isiPesan += "\n\n*Catatan Panitia:* " + cat;
+      isiPesan += "\n\nTerima kasih. Wassalamu'alaikum Warahmatullahi Wabarakatuh.";
 
       window.open('https://wa.me/' + waNum + '?text=' + encodeURIComponent(isiPesan), '_blank', 'noopener,noreferrer');
     }
