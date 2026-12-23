@@ -36,6 +36,7 @@
     html, body {
       margin: 0;
       padding: 0;
+      overflow-x: clip;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background: #eef5f2;
       color: var(--slate-900);
@@ -752,14 +753,86 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    .tb-ico { font-size: 14px; line-height: 1; }
+    .bukti-tb-btns { display: flex; flex-wrap: wrap; gap: 7px; }
+
     @media (max-width: 760px) {
+      .wrap { padding: 0 12px; }
+      .spmb-hero { padding: 14px 0 56px; }
+      .top-bar { margin-bottom: 18px; gap: 8px; }
+      .brand-mini-logo { width: 36px; height: 36px; }
+      .btn-back-web { padding: 7px 10px; font-size: 11px; }
       .hero-head-grid, .info-two-col, .form-grid-2, .upload-grid, .sr-meta { grid-template-columns: 1fr; }
-      .steps-flow { grid-template-columns: repeat(2, 1fr); }
-      .tab-btn { font-size: 11.5px; padding: 11px 6px; }
-      .wiz-pill { font-size: 11px; padding: 8px; }
-      .search-status-row { flex-direction: column; }
-      .bk-main-grid { grid-template-columns: 1fr; }
-      .bk-side-col { flex-direction: row; justify-content: center; }
+      .hero-head-grid { gap: 16px; }
+      .spmb-hero h1 { font-size: clamp(20px, 6.2vw, 26px); }
+      .spmb-hero p { font-size: 12.5px; }
+      .quota-box { padding: 14px; border-radius: 16px; }
+      .qb-big { font-size: 22px; }
+
+      .tab-nav-card { padding: 5px; gap: 4px; border-radius: 16px; margin-bottom: 14px; }
+      .tab-btn {
+        flex-direction: column;
+        gap: 4px;
+        padding: 9px 4px;
+        font-size: 11px;
+        line-height: 1.15;
+        border-radius: 12px;
+        text-align: center;
+      }
+      .tb-ico { font-size: 15px; }
+
+      .card-box { padding: 18px 14px; border-radius: 20px; }
+      .card-title { font-size: 15.5px; }
+      .card-sub { font-size: 12.5px; margin-bottom: 14px; }
+
+      .steps-flow { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+      .step-item { padding: 13px 11px; border-radius: 15px; }
+      .step-item h4 { font-size: 12.5px; }
+      .step-item p { font-size: 11.5px; }
+
+      .wizard-bar { gap: 6px; margin-bottom: 16px; }
+      .wiz-pill {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 5px;
+        padding: 9px 4px;
+        font-size: 11px;
+        line-height: 1.15;
+        border-radius: 12px;
+      }
+
+      .form-field { margin-bottom: 11px; }
+      .form-field input, .form-field select, .form-field textarea { font-size: 14px; padding: 11px 12px; }
+      .wiz-actions { flex-direction: column-reverse; align-items: stretch; gap: 9px; margin-top: 14px; }
+      .wiz-actions .btn-primary,
+      .wiz-actions .btn-gold,
+      .wiz-actions .btn-outline { width: 100%; justify-content: center; }
+
+      .search-status-row { flex-direction: column; gap: 9px; }
+      .search-status-row .btn-primary { width: 100%; }
+
+      .modal-backdrop { padding: 8px; }
+      .bukti-toolbar { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 14px; }
+      .bukti-tb-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+      .bukti-tb-btns .btn-gold { grid-column: 1 / -1; width: 100%; }
+      #lembarBuktiCetak { padding: 16px 14px; }
+      .bk-kop { gap: 8px; }
+      .bk-kop img { width: 42px; height: 42px; }
+      .bk-kop-mid .l1 { font-size: 9px; }
+      .bk-kop-mid .l2 { font-size: 14.5px; }
+      .bk-kop-mid .l3 { font-size: 9px; }
+      .bk-banner { flex-direction: column; align-items: flex-start; gap: 6px; padding: 11px 12px; }
+      .bk-reg-no { font-size: 17px; }
+      .bk-main-grid { grid-template-columns: 1fr; gap: 14px; }
+      .bk-table { font-size: 11.5px; }
+      .bk-table td.k { width: 108px; }
+      .bk-side-col { flex-direction: row; justify-content: center; flex-wrap: wrap; gap: 12px; }
+      .bk-sign-row { gap: 10px; font-size: 11px; }
+    }
+    @media (max-width: 380px) {
+      .steps-flow { grid-template-columns: 1fr; }
+      .tab-btn { font-size: 10.5px; }
     }
 
     @page { size: A4 portrait; margin: 12mm; }
@@ -779,7 +852,7 @@
     <div class="spmb-hero-motif"></div>
     <div class="wrap">
       <div class="top-bar">
-        <a href="web-sekolah.html" class="brand-mini">
+        <a href="index.html" class="brand-mini">
           <div class="brand-mini-logo">
             <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiinZgP26QrDO8D4RLHCVqPZlmdYjYqT5RfQgqvO1L5mX-RimWy_XLw1GHe07yy-rgVh7qYvClEydC1F7OE6XYD0dXHAvwKhH8goaTcLi19zQZXxWUqIdBbc3VPXABsNOQGnCKkrlMw8Hu-aks8W9I5x6NmHx5-jY5SCx_h_16M5CCtsR_r0lClbcL3Dwe4/w214-h214/Logo%20Ittifaq.png" alt="Logo" />
           </div>
@@ -788,7 +861,7 @@
             <div style="font-size:14.5px;font-weight:900;">MTs ITTIFAQ PINGGIR</div>
           </div>
         </a>
-        <a href="web-sekolah.html" class="btn-back-web">&larr; Website Madrasah</a>
+        <a href="index.html" class="btn-back-web">&larr; Website Madrasah</a>
       </div>
 
       <div class="hero-head-grid">
@@ -816,9 +889,9 @@
   <!-- ================= KONTEN UTAMA 3 TAB ================= -->
   <main class="wrap main-shell">
     <div class="tab-nav-card">
-      <button type="button" class="tab-btn active" id="tabBtnInfo" onclick="pilihTabSpmb_('info')">📋 Info &amp; Syarat</button>
-      <button type="button" class="tab-btn" id="tabBtnDaftar" onclick="pilihTabSpmb_('daftar')">✍️ Daftar Sekarang</button>
-      <button type="button" class="tab-btn" id="tabBtnCek" onclick="pilihTabSpmb_('cek')">🔍 Cek Status</button>
+      <button type="button" class="tab-btn active" id="tabBtnInfo" onclick="pilihTabSpmb_('info')"><span class="tb-ico">📋</span><span>Info &amp; Syarat</span></button>
+      <button type="button" class="tab-btn" id="tabBtnDaftar" onclick="pilihTabSpmb_('daftar')"><span class="tb-ico">✍️</span><span>Daftar Baru</span></button>
+      <button type="button" class="tab-btn" id="tabBtnCek" onclick="pilihTabSpmb_('cek')"><span class="tb-ico">🔍</span><span>Cek Status</span></button>
     </div>
 
     <!-- ============ TAB 1: INFO & SYARAT ============ -->
@@ -873,7 +946,7 @@
 
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;">
           <button type="button" class="btn-primary" onclick="pilihTabSpmb_('daftar')">Mulai Isi Formulir Pendaftaran &rarr;</button>
-          <a id="btnWaSpmbInfo" href="web-sekolah.html#kontak" class="btn-gold">💬 Hubungi Panitia SPMB</a>
+          <a id="btnWaSpmbInfo" href="index.html#kontak" class="btn-gold">💬 Hubungi Panitia SPMB</a>
         </div>
       </div>
     </section>
@@ -887,14 +960,14 @@
         </div>
 
         <div class="wizard-bar">
-          <div class="wiz-pill active" id="wizPill1"><span class="wiz-num">1</span><span>Identitas Murid</span></div>
-          <div class="wiz-pill" id="wizPill2"><span class="wiz-num">2</span><span>Orang Tua / Wali</span></div>
-          <div class="wiz-pill" id="wizPill3"><span class="wiz-num">3</span><span>Unggah Berkas</span></div>
+          <div class="wiz-pill active" id="wizPill1"><span class="wiz-num">1</span><span>Identitas</span></div>
+          <div class="wiz-pill" id="wizPill2"><span class="wiz-num">2</span><span>Orang Tua</span></div>
+          <div class="wiz-pill" id="wizPill3"><span class="wiz-num">3</span><span>Berkas</span></div>
         </div>
 
         <div id="errFormSpmb" class="err-banner"></div>
 
-        <form id="formSpmbUtama" onsubmit="kirimPendaftaranSpmb_(event)">
+        <form id="formSpmbUtama" novalidate onsubmit="kirimPendaftaranSpmb_(event)">
           <!-- STEP 1 -->
           <div class="wiz-step active" id="wizStep1">
             <h3 class="card-title">Langkah 1: Identitas Calon Murid Baru</h3>
@@ -903,18 +976,18 @@
             <div class="form-grid-2">
               <div class="form-field span-2">
                 <label>Nama Lengkap Calon Murid <span class="req-star">*</span></label>
-                <input type="text" id="fNama" placeholder="Contoh: AHMAD FAUZAN" required />
+                <input type="text" id="fNama" autocapitalize="words" placeholder="Contoh: Ahmad Fauzan" required />
               </div>
 
               <div class="form-field">
                 <label>NISN (10 Digit) <span class="req-star">*</span></label>
-                <input type="text" id="fNisn" inputmode="numeric" maxlength="10" placeholder="Contoh: 0145678910" required />
+                <input type="text" id="fNisn" inputmode="numeric" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="Contoh: 0145678910" required />
                 <div class="field-hint">Tertera pada rapor SD/MI atau Kartu NISN.</div>
               </div>
 
               <div class="form-field">
                 <label>NIK Calon Murid (16 Digit) <span class="req-star">*</span></label>
-                <input type="text" id="fNik" inputmode="numeric" maxlength="16" placeholder="16 digit sesuai Kartu Keluarga" required />
+                <input type="text" id="fNik" inputmode="numeric" maxlength="16" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="16 digit sesuai Kartu Keluarga" required />
               </div>
 
               <div class="form-field">
@@ -939,7 +1012,7 @@
 
               <div class="form-field">
                 <label>Tempat Lahir <span class="req-star">*</span></label>
-                <input type="text" id="fTempatLahir" placeholder="Contoh: Duri" required />
+                <input type="text" id="fTempatLahir" autocapitalize="words" placeholder="Contoh: Duri" required />
               </div>
 
               <div class="form-field">
@@ -949,12 +1022,12 @@
 
               <div class="form-field span-2">
                 <label>Asal Sekolah (SD / MI) <span class="req-star">*</span></label>
-                <input type="text" id="fAsalSekolah" placeholder="Contoh: SDN 01 Pinggir / MIN 1 Bengkalis" required />
+                <input type="text" id="fAsalSekolah" autocapitalize="words" placeholder="Contoh: SDN 01 Pinggir / MIN 1 Bengkalis" required />
               </div>
 
               <div class="form-field span-2">
                 <label>Alamat Lengkap Tempat Tinggal <span class="req-star">*</span></label>
-                <textarea id="fAlamat" rows="2" placeholder="Nama Jalan, RT/RW, Kelurahan/Desa, Kecamatan" required></textarea>
+                <textarea id="fAlamat" rows="3" autocapitalize="words" placeholder="Contoh: Jl. Gajah Mada, RT.01/RW.02, Kel. Titian Antui, Kec. Pinggir" required></textarea>
               </div>
             </div>
 
@@ -971,27 +1044,27 @@
             <div class="form-grid-2">
               <div class="form-field">
                 <label>Nama Lengkap Ayah <span class="req-star">*</span></label>
-                <input type="text" id="fNamaAyah" placeholder="Sesuai Kartu Keluarga" required />
+                <input type="text" id="fNamaAyah" autocapitalize="words" placeholder="Sesuai Kartu Keluarga" required />
               </div>
               <div class="form-field">
                 <label>Pekerjaan Ayah <span class="req-star">*</span></label>
-                <input type="text" id="fKerjaAyah" placeholder="Contoh: Wiraswasta / Karyawan / Petani" required />
+                <input type="text" id="fKerjaAyah" autocapitalize="words" placeholder="Contoh: Wiraswasta / Karyawan / Petani" required />
               </div>
               <div class="form-field">
                 <label>Nama Lengkap Ibu <span class="req-star">*</span></label>
-                <input type="text" id="fNamaIbu" placeholder="Sesuai Kartu Keluarga" required />
+                <input type="text" id="fNamaIbu" autocapitalize="words" placeholder="Sesuai Kartu Keluarga" required />
               </div>
               <div class="form-field">
                 <label>Pekerjaan Ibu <span class="req-star">*</span></label>
-                <input type="text" id="fKerjaIbu" placeholder="Contoh: Ibu Rumah Tangga / Guru" required />
+                <input type="text" id="fKerjaIbu" autocapitalize="words" placeholder="Contoh: Ibu Rumah Tangga / Guru" required />
               </div>
               <div class="form-field">
                 <label>Nama Wali (Opsional)</label>
-                <input type="text" id="fNamaWali" placeholder="Isi bila tinggal bersama wali" />
+                <input type="text" id="fNamaWali" autocapitalize="words" placeholder="Isi bila tinggal bersama wali" />
               </div>
               <div class="form-field">
                 <label>Nomor WhatsApp Aktif Orang Tua <span class="req-star">*</span></label>
-                <input type="tel" id="fNoWa" inputmode="tel" placeholder="Contoh: 081234567890" required />
+                <input type="tel" id="fNoWa" inputmode="tel" maxlength="15" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="Contoh: 081234567890" required />
                 <div class="field-hint">Digunakan untuk notifikasi resmi panitia SPMB.</div>
               </div>
             </div>
@@ -1103,8 +1176,9 @@
           <div style="font-size:14px;font-weight:900;color:#fde047;">Bukti Pendaftaran Resmi</div>
           <div style="font-size:11px;color:#d1fae5;">Simpan sebagai PDF atau cetak untuk verifikasi di madrasah</div>
         </div>
-        <div style="display:flex;gap:8px;">
+        <div class="bukti-tb-btns">
           <button type="button" class="btn-gold" style="padding:8px 14px;font-size:12px;" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+          <button type="button" class="btn-outline" style="padding:8px 12px;font-size:12px;" onclick="resetFormDaftarBaru_()">Daftar Baru</button>
           <button type="button" class="btn-outline" style="padding:8px 12px;font-size:12px;" onclick="tutupModalBukti_()">Tutup</button>
         </div>
       </div>
@@ -1180,10 +1254,16 @@
 
   <script>
     const CONFIG_SPMB = {
-      URL_API_GAS: 'https://script.google.com/macros/s/AKfycbxiO5CyFhdULdHFoXktpCQwaCTKQZ7q7nP9_v4l28E4U_dbfsKgJ0djHW4eFNrwm1As/exec',
+      // Tempel URL Web App (/exec) dari proyek Google Apps Script SPMB mandiri yang baru
+      URL_API_GAS: 'TEMPEL_URL_WEBAPP_SPMB_EXEC_DI_SINI',
       KUOTA_DEFAULT: 40,
       TA_DEFAULT: '2027/2028'
     };
+
+    function isApiSpmbSiap_() {
+      const u = String(CONFIG_SPMB.URL_API_GAS || '').trim();
+      return /^https:\/\/script\.google\.com\//i.test(u) && u.indexOf('TEMPEL_') === -1;
+    }
 
     let infoSpmbAktif = {
       kuota: CONFIG_SPMB.KUOTA_DEFAULT,
@@ -1360,8 +1440,22 @@
       e.preventDefault();
       tampilErrForm_('');
 
+      if (!isApiSpmbSiap_()) {
+        tampilErrForm_('Server SPMB belum ditautkan. Tempel URL Web App (/exec) dari proyek Apps Script baru ke CONFIG_SPMB.URL_API_GAS pada spmb.html.');
+        return;
+      }
       if (infoSpmbAktif.statusBuka === false) {
         tampilErrForm_('Mohon maaf, pendaftaran SPMB sedang ditutup sementara.');
+        return;
+      }
+      if (!document.getElementById('fNama').value.trim() || document.getElementById('fNisn').value.replace(/[^0-9]/g, '').length !== 10 || document.getElementById('fNik').value.replace(/[^0-9]/g, '').length !== 16) {
+        pindahStepWizard_(1);
+        tampilErrForm_('Mohon periksa kembali Nama, NISN (10 digit), dan NIK (16 digit) pada Langkah 1.');
+        return;
+      }
+      if (!document.getElementById('fNamaAyah').value.trim() || !document.getElementById('fNamaIbu').value.trim() || document.getElementById('fNoWa').value.replace(/[^0-9]/g, '').length < 10) {
+        pindahStepWizard_(2);
+        tampilErrForm_('Mohon periksa kembali data Orang Tua dan Nomor WhatsApp pada Langkah 2.');
         return;
       }
       if (!berkasSiap.foto || !berkasSiap.kk || !berkasSiap.akta) {
@@ -1379,20 +1473,20 @@
 
       const payload = {
         api: 'spmb_daftar',
-        nama: document.getElementById('fNama').value.trim().toUpperCase(),
+        nama: formatKapitalOtomatis_(document.getElementById('fNama').value.trim(), 'nama'),
         nisn: document.getElementById('fNisn').value.replace(/[^0-9]/g, ''),
         nik: document.getElementById('fNik').value.replace(/[^0-9]/g, ''),
         jk: document.getElementById('fJk').value,
         ukuranSeragam: document.getElementById('fSeragam').value,
-        tempatLahir: document.getElementById('fTempatLahir').value.trim(),
+        tempatLahir: formatKapitalOtomatis_(document.getElementById('fTempatLahir').value.trim(), 'umum'),
         tglLahir: document.getElementById('fTglLahir').value,
-        asalSekolah: document.getElementById('fAsalSekolah').value.trim(),
-        alamat: document.getElementById('fAlamat').value.trim(),
-        namaAyah: document.getElementById('fNamaAyah').value.trim(),
-        kerjaAyah: document.getElementById('fKerjaAyah').value.trim(),
-        namaIbu: document.getElementById('fNamaIbu').value.trim(),
-        kerjaIbu: document.getElementById('fKerjaIbu').value.trim(),
-        namaWali: document.getElementById('fNamaWali').value.trim(),
+        asalSekolah: formatKapitalOtomatis_(document.getElementById('fAsalSekolah').value.trim(), 'sekolah'),
+        alamat: formatKapitalOtomatis_(document.getElementById('fAlamat').value.trim(), 'alamat'),
+        namaAyah: formatKapitalOtomatis_(document.getElementById('fNamaAyah').value.trim(), 'nama'),
+        kerjaAyah: formatKapitalOtomatis_(document.getElementById('fKerjaAyah').value.trim(), 'umum'),
+        namaIbu: formatKapitalOtomatis_(document.getElementById('fNamaIbu').value.trim(), 'nama'),
+        kerjaIbu: formatKapitalOtomatis_(document.getElementById('fKerjaIbu').value.trim(), 'umum'),
+        namaWali: formatKapitalOtomatis_(document.getElementById('fNamaWali').value.trim(), 'nama'),
         noWa: document.getElementById('fNoWa').value.replace(/[^0-9]/g, ''),
         files: {
           foto: berkasSiap.foto,
@@ -1403,14 +1497,19 @@
       };
 
       try {
-        const res = await fetch(CONFIG_SPMB.URL_API_GAS, {
+        const postUrl = CONFIG_SPMB.URL_API_GAS + (CONFIG_SPMB.URL_API_GAS.indexOf('?') > -1 ? '&' : '?') + 'api=spmb_daftar';
+        const res = await fetch(postUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
         const hasil = await res.json();
         if (!hasil || !hasil.success || !hasil.data) {
-          throw new Error((hasil && hasil.message) || 'Pendaftaran belum berhasil disimpan.');
+          let errMsg = (hasil && hasil.message) || 'Pendaftaran belum berhasil disimpan.';
+          if (/endpoint post tidak dikenal/i.test(errMsg)) {
+            errMsg += ' (Pastikan URL_API_GAS di spmb.html sudah diisi URL /exec dari proyek GAS SPMB yang baru, bukan URL GAS Portal lama, dan telah di-deploy Versi baru.)';
+          }
+          throw new Error(errMsg);
         }
 
         // Lampirkan pratinjau foto lokal agar Bukti PDF tampil tajam instan
@@ -1419,7 +1518,7 @@
         showToast_('Alhamdulillah! Pendaftaran berhasil: ' + dataBukti.noReg);
         muatInfoSpmbLive_();
       } catch (err) {
-        tampilErrForm_(err.message || 'Gagal terhubung ke server madrasah. Pastikan SPMB_API.gs sudah di-deploy.');
+        tampilErrForm_(err.message || 'Gagal terhubung ke server madrasah. Pastikan Code.gs sudah di-deploy.');
       } finally {
         btn.disabled = false;
         btn.textContent = '✅ Kirim Pendaftaran & Terbitkan Bukti';
@@ -1433,6 +1532,10 @@
       if (!q) return;
       const btn = document.getElementById('btnCariStatus');
       const box = document.getElementById('wadahHasilStatus');
+      if (!isApiSpmbSiap_()) {
+        box.innerHTML = '<div style="padding:20px;border-radius:16px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:13px;font-weight:700;text-align:center;">Server SPMB belum ditautkan. Tempel URL Web App (/exec) pada CONFIG_SPMB.URL_API_GAS di berkas spmb.html terlebih dahulu.</div>';
+        return;
+      }
       btn.disabled = true;
       btn.textContent = 'Mencari...';
       box.innerHTML = '<div style="padding:24px;text-align:center;color:#065f46;font-weight:700;">Mencari data pendaftaran di server madrasah...</div>';
@@ -1627,7 +1730,33 @@
       }
     }
 
+    function resetFormDaftarBaru_() {
+      document.getElementById('formSpmbUtama').reset();
+      ['foto', 'kk', 'akta', 'skl'].forEach(function(jenis) {
+        berkasSiap[jenis] = null;
+      });
+      document.getElementById('prevFoto').textContent = 'Belum ada foto dipilih';
+      document.getElementById('prevKk').textContent = 'Belum ada foto KK dipilih';
+      document.getElementById('prevAkta').textContent = 'Belum ada foto Akta dipilih';
+      document.getElementById('prevSkl').textContent = 'Opsional — bisa menyusul saat verifikasi';
+      ['Foto', 'Kk', 'Akta'].forEach(function(c) {
+        const t = document.getElementById('tag' + c);
+        if (t) { t.className = 'uc-tag ut-wajib'; t.textContent = 'Wajib'; }
+        const card = document.getElementById('uc' + c);
+        if (card) card.classList.remove('loaded');
+      });
+      const tS = document.getElementById('tagSkl');
+      if (tS) { tS.className = 'uc-tag ut-ops'; tS.textContent = 'Opsional'; }
+      const cS = document.getElementById('ucSkl');
+      if (cS) cS.classList.remove('loaded');
+      tutupModalBukti_();
+      pindahStepWizard_(1);
+      pilihTabSpmb_('daftar');
+      showToast_('Formulir dibersihkan dan siap untuk pendaftar berikutnya.');
+    }
+
     function muatInfoSpmbLive_() {
+      if (!isApiSpmbSiap_()) return;
       fetch(CONFIG_SPMB.URL_API_GAS + '?api=spmb_info', { cache: 'no-store' })
         .then(function(r) { return r.json(); })
         .then(function(res) {
@@ -1636,18 +1765,73 @@
         .catch(function() {});
     }
 
-    // Cek hash URL (#daftar atau #cek-status) agar tombol dari web-sekolah.html langsung mendarat tepat
+    document.addEventListener('keydown', function(ev) {
+      if (ev.key === 'Escape') tutupModalBukti_();
+    });
+
+    // ================= AUTO-KAPITAL SETIAP AWAL KATA & SETELAH TANDA BACA / SPASI =================
+    function formatKapitalOtomatis_(teks, mode) {
+      let s = String(teks || '');
+      if (!s) return '';
+      // 1. Turunkan ke huruf kecil terlebih dahulu agar rapi seragam, lalu kapitalisasi huruf awal
+      //    di awal teks, setelah spasi, dan setelah setiap tanda baca (. , / - ; : ( ) ' " ! ?)
+      s = s.toLowerCase().replace(/(^|[\s.,\/\-;:()'"!?]+)([a-z\u00C0-\u024F])/g, function(full, sep, ch) {
+        return sep + ch.toUpperCase();
+      });
+
+      // 2. Pertahankan singkatan baku sekolah & alamat Indonesia agar tetap profesional
+      if (mode === 'sekolah') {
+        s = s.replace(/\b(Sd|Sdn|Sds|Sdit|Mi|Min|Mis|Mts|Smp|Smpn)\b/g, function(w) {
+          return w.toLowerCase() === 'mts' ? 'MTs' : w.toUpperCase();
+        });
+      } else if (mode === 'alamat') {
+        s = s.replace(/\b(Rt|Rw|Km|Dki)\b/g, function(w) {
+          return w.toUpperCase();
+        });
+      }
+      return s;
+    }
+
+    function pasangAutoKapitalInput_(id, mode) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      function applyFormat_() {
+        const lama = el.value;
+        const baru = formatKapitalOtomatis_(lama, mode);
+        if (baru !== lama) {
+          const posStart = el.selectionStart;
+          const posEnd = el.selectionEnd;
+          el.value = baru;
+          try {
+            if (typeof posStart === 'number' && typeof posEnd === 'number') {
+              el.setSelectionRange(posStart, posEnd);
+            }
+          } catch (e) {}
+        }
+      }
+      el.addEventListener('input', applyFormat_);
+      el.addEventListener('blur', function() {
+        el.value = formatKapitalOtomatis_(el.value.trim(), mode);
+      });
+    }
+
+    // Cek hash URL (#daftar atau #cek-status) agar tombol dari index.html langsung mendarat tepat
     (function inisialisasiSpmb_() {
+      pasangAutoKapitalInput_('fNama', 'nama');
+      pasangAutoKapitalInput_('fTempatLahir', 'umum');
+      pasangAutoKapitalInput_('fAsalSekolah', 'sekolah');
+      pasangAutoKapitalInput_('fAlamat', 'alamat');
+      pasangAutoKapitalInput_('fNamaAyah', 'nama');
+      pasangAutoKapitalInput_('fKerjaAyah', 'umum');
+      pasangAutoKapitalInput_('fNamaIbu', 'nama');
+      pasangAutoKapitalInput_('fKerjaIbu', 'umum');
+      pasangAutoKapitalInput_('fNamaWali', 'nama');
       terapkanKuotaUI_(infoSpmbAktif);
       muatInfoSpmbLive_();
       const h = (window.location.hash || '').toLowerCase();
       if (h === '#daftar') pilihTabSpmb_('daftar');
       else if (h === '#cek-status' || h === '#cek') pilihTabSpmb_('cek');
     })();
-
-    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-      navigator.serviceWorker.register('./firebase-messaging-sw.js').catch(function() {});
-    }
   </script>
 </body>
 </html>
