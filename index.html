@@ -758,6 +758,384 @@
     .vm-list li { margin-bottom: 6px; }
     .vm-list li:last-child { margin-bottom: 0; }
 
+    /* ================= 4B. KARTU IDENTITAS RESMI & LEGALITAS LEMBAGA ================= */
+    .legal-card {
+      margin-top: 26px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 24px 24px 22px;
+      border: 1.5px solid #cce3d8;
+      box-shadow: 0 14px 32px -18px rgba(2, 44, 34, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+    .legal-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #022c22 0%, #059669 40%, #fbbf24 72%, #0d9488 100%);
+    }
+    .legal-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px dashed #d1e7dd;
+    }
+    .legal-head-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .legal-seal {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #022c22, #065f46);
+      border: 1.5px solid var(--gold-400);
+      color: var(--gold-300);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px -6px rgba(2, 44, 34, 0.45);
+    }
+    .legal-title { margin: 0; font-size: 16.5px; font-weight: 900; color: var(--em-950); }
+    .legal-sub { margin: 2px 0 0; font-size: 12px; font-weight: 600; color: var(--slate-500); }
+    .legal-verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--em-50);
+      border: 1px solid #a7f3d0;
+      color: var(--em-800);
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .legal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .legal-item {
+      background: #f8fbf9;
+      border: 1px solid #e2eee8;
+      border-radius: 16px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+    }
+    .legal-item.accent {
+      background: linear-gradient(155deg, #ecfdf5 0%, #fffbeb 100%);
+      border-color: #fde68a;
+    }
+    .legal-lbl {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .legal-val {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--em-950);
+      line-height: 1.3;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .legal-note {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate-600);
+    }
+    .btn-copy-mini {
+      border: 1px solid #a7f3d0;
+      background: #ffffff;
+      color: var(--em-800);
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .btn-copy-mini:hover { background: var(--em-50); }
+    .btn-copy-mini:active { transform: scale(0.94); }
+
+    /* ================= 6B. GALERI KEGIATAN, FASILITAS & ETALASE PRESTASI ================= */
+    .prestasi-ribbon {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .pres-card {
+      background: linear-gradient(145deg, #022c22 0%, #065f46 72%, #0d9488 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      border-radius: 20px;
+      padding: 16px 16px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      box-shadow: 0 14px 28px -14px rgba(2, 44, 34, 0.42);
+    }
+    .pres-medal {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #fde047 0%, #f59e0b 100%);
+      color: #022c22;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px -6px rgba(245, 158, 11, 0.6);
+    }
+    .pres-rank {
+      font-size: 10px;
+      font-weight: 900;
+      color: #fde047;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .pres-title {
+      margin: 2px 0;
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+    .pres-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #d1fae5;
+      line-height: 1.35;
+    }
+
+    .gal-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .gal-tab-btn {
+      border: 1.5px solid #cce3d8;
+      background: #ffffff;
+      color: var(--slate-700);
+      padding: 8.5px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .gal-tab-btn:hover { border-color: var(--em-500); color: var(--em-800); }
+    .gal-tab-btn.active {
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      border-color: #047857;
+      color: #fde047;
+      box-shadow: 0 8px 18px -6px rgba(4, 120, 87, 0.5);
+    }
+
+    .galeri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .gal-card {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #d1e7dd;
+      background: linear-gradient(145deg, #064e3b 0%, #022c22 100%);
+      padding: 0;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 14px 28px -16px rgba(2, 44, 34, 0.34);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .gal-card:hover { transform: translateY(-4px); box-shadow: 0 22px 36px -16px rgba(2, 44, 34, 0.48); }
+    .gal-card img.gc-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 32%;
+      transition: transform 0.45s ease;
+    }
+    .gal-card:hover img.gc-img { transform: scale(1.06); }
+    .gal-placeholder-art {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 54px;
+      opacity: 0.24;
+      pointer-events: none;
+    }
+    .gal-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(2, 24, 18, 0.1) 18%, rgba(2, 24, 18, 0.55) 60%, rgba(2, 20, 16, 0.94) 100%);
+      z-index: 1;
+    }
+    .gal-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .gal-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .gal-kat-badge {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .gk-kegiatan  { background: #dcfce7; color: #065f46; }
+    .gk-fasilitas { background: #e0f2fe; color: #0369a1; }
+    .gk-prestasi  { background: linear-gradient(135deg, #fde047, #f59e0b); color: #022c22; }
+    .gal-zoom-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(2, 44, 34, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+    .gal-title {
+      margin: 0 0 3px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+    .gal-desc {
+      margin: 0;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #d1fae5;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Lightbox Modal Galeri */
+    .lb-card {
+      width: 100%;
+      max-width: 760px;
+      max-height: 90dvh;
+      background: #022c22;
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.6);
+    }
+    .lb-stage {
+      position: relative;
+      background: #011a14;
+      min-height: 240px;
+      max-height: 60dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 60dvh;
+      object-fit: contain;
+      display: block;
+    }
+    .lb-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(253, 224, 71, 0.5);
+      background: rgba(2, 44, 34, 0.78);
+      color: #fde047;
+      font-size: 22px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+    }
+    .lb-nav-btn.prev { left: 12px; }
+    .lb-nav-btn.next { right: 12px; }
+    .lb-caption {
+      padding: 16px 20px 18px;
+      color: #ffffff;
+      background: linear-gradient(180deg, #022c22 0%, #064e3b 100%);
+    }
+    .lb-caption h3 { margin: 6px 0 4px; font-size: 17px; font-weight: 900; color: #fde047; }
+    .lb-caption p { margin: 0; font-size: 13px; color: #d1fae5; line-height: 1.55; }
+
+    .toast-web {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 160;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #022c22;
+      border: 1px solid var(--gold-400);
+      color: #fef3c7;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+    .toast-web.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
     /* ================= 5. KEUNGGULAN & EKOSISTEM DIGITAL ================= */
     .features-grid {
       display: grid;
@@ -1115,6 +1493,9 @@
       .highlight-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
       .profil-grid { grid-template-columns: 1fr; gap: 18px; }
       .features-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .legal-grid { grid-template-columns: repeat(2, 1fr); }
+      .prestasi-ribbon { grid-template-columns: 1fr; gap: 10px; }
+      .galeri-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
       .guru-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
       .news-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
       .contact-grid { grid-template-columns: 1fr; gap: 16px; }
@@ -1175,6 +1556,18 @@
       .guru-role { font-size: 9.5px; padding: 2.5px 7px; }
       .guru-mapel { font-size: 11px; }
 
+      .legal-card { padding: 18px 15px; border-radius: 20px; margin-top: 18px; }
+      .legal-grid { grid-template-columns: 1fr; gap: 9px; }
+      .legal-val { font-size: 14px; }
+      .pres-card { padding: 13px 14px; border-radius: 16px; }
+      .pres-medal { width: 42px; height: 42px; font-size: 19px; }
+      .gal-filter-bar { gap: 6px; margin-bottom: 16px; }
+      .gal-tab-btn { padding: 7px 12px; font-size: 11.5px; }
+      .galeri-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .gal-card { border-radius: 14px; aspect-ratio: 1 / 1; }
+      .gal-overlay { padding: 10px; }
+      .gal-title { font-size: 12px; }
+      .gal-desc { display: none; }
       .news-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .news-card { border-radius: 14px; }
       .news-body { padding: 10px; }
@@ -1224,6 +1617,7 @@
         <li><a href="#profil">Profil</a></li>
         <li><a href="#keunggulan">Program</a></li>
         <li><a href="#guru">Majelis Guru</a></li>
+        <li><a href="#galeri">Galeri</a></li>
         <li><a href="#berita">Berita</a></li>
         <li><a href="#kontak">Kontak</a></li>
       </ul>
@@ -1248,6 +1642,7 @@
       <a href="#profil" onclick="tutupMobileMenu_()">Profil &amp; Visi Misi</a>
       <a href="#keunggulan" onclick="tutupMobileMenu_()">Program &amp; Ekosistem Digital</a>
       <a href="#guru" onclick="tutupMobileMenu_()">Majelis Guru</a>
+      <a href="#galeri" onclick="tutupMobileMenu_()">Galeri &amp; Prestasi</a>
       <a href="#berita" onclick="tutupMobileMenu_()">Berita Madrasah</a>
       <a href="#kontak" onclick="tutupMobileMenu_()">Lokasi &amp; Kontak</a>
     </div>
@@ -1436,6 +1831,66 @@
           </div>
         </div>
       </div>
+
+      <!-- POIN 1: KARTU IDENTITAS RESMI & LEGALITAS LEMBAGA -->
+      <div class="legal-card" id="legalitas">
+        <div class="legal-head">
+          <div class="legal-head-left">
+            <div class="legal-seal" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L4 5.5v6.2c0 5 3.4 9.6 8 10.8 4.6-1.2 8-5.8 8-10.8V5.5L12 2z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <div>
+              <h3 class="legal-title">Identitas Resmi &amp; Legalitas Lembaga</h3>
+              <p class="legal-sub">Data terdaftar pada EMIS Kementerian Agama RI &amp; Dapodik Nasional</p>
+            </div>
+          </div>
+          <span class="legal-verified-pill">✓ Resmi Kementerian Agama RI</span>
+        </div>
+
+        <div class="legal-grid">
+          <div class="legal-item accent">
+            <div class="legal-lbl">NPSN (Nasional)</div>
+            <div class="legal-val">
+              <span id="valNpsn">69725380</span>
+              <button type="button" class="btn-copy-mini" onclick="salinTeksLegal_('69725380', 'NPSN')">Salin</button>
+            </div>
+            <div class="legal-note">Nomor Pokok Sekolah Nasional</div>
+          </div>
+
+          <div class="legal-item accent">
+            <div class="legal-lbl">NSM (Kemenag)</div>
+            <div class="legal-val">
+              <span id="valNsm">121214030083</span>
+              <button type="button" class="btn-copy-mini" onclick="salinTeksLegal_('121214030083', 'NSM')">Salin</button>
+            </div>
+            <div class="legal-note">Nomor Statistik Madrasah</div>
+          </div>
+
+          <div class="legal-item">
+            <div class="legal-lbl">Status Akreditasi</div>
+            <div class="legal-val">Terakreditasi C</div>
+            <div class="legal-note">BAN-S/M Kementerian Pendidikan &amp; Kemenag</div>
+          </div>
+
+          <div class="legal-item">
+            <div class="legal-lbl">Naungan Lembaga</div>
+            <div class="legal-val">Kementerian Agama RI</div>
+            <div class="legal-note">Yayasan Ittifaq Pinggir • Kab. Bengkalis</div>
+          </div>
+
+          <div class="legal-item">
+            <div class="legal-lbl">Kurikulum Aktif</div>
+            <div class="legal-val">Kurikulum Merdeka</div>
+            <div class="legal-note">Terpadu KBC Panca Cinta &amp; PAI</div>
+          </div>
+
+          <div class="legal-item">
+            <div class="legal-lbl">Jenjang &amp; Status</div>
+            <div class="legal-val">MTs (Swasta)</div>
+            <div class="legal-note">Setara SMP • Kelas VII, VIII &amp; IX</div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1512,8 +1967,57 @@
     </div>
   </section>
 
+  <!-- ================= 6B. GALERI KEGIATAN, FASILITAS & ETALASE PRESTASI ================= -->
+  <section class="content-sec alt-bg" id="galeri">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-kicker">Dokumentasi &amp; Capaian</div>
+        <h2 class="sec-title">Galeri Kegiatan, Fasilitas &amp; Prestasi</h2>
+        <p class="sec-desc">Potret nyata pembinaan ibadah, fasilitas belajar, serta torehan prestasi peserta didik MTs Ittifaq Pinggir di tingkat kecamatan.</p>
+      </div>
+
+      <!-- Etalase Prestasi Unggulan -->
+      <div class="prestasi-ribbon">
+        <div class="pres-card">
+          <div class="pres-medal">🥈</div>
+          <div>
+            <div class="pres-rank">Juara 2 • Tim Putra B</div>
+            <h3 class="pres-title">Turnamen Bola Voli Kecamatan</h3>
+            <div class="pres-sub">Kejuaraan Antar Pelajar di SMAN 2 Pinggir</div>
+          </div>
+        </div>
+        <div class="pres-card">
+          <div class="pres-medal">🥉</div>
+          <div>
+            <div class="pres-rank">Juara 3 • Tim Putra A</div>
+            <h3 class="pres-title">Turnamen Bola Voli Kecamatan</h3>
+            <div class="pres-sub">Kejuaraan Antar Pelajar di SMAN 2 Pinggir</div>
+          </div>
+        </div>
+        <div class="pres-card">
+          <div class="pres-medal">🥉</div>
+          <div>
+            <div class="pres-rank">Juara 3 • Tim Putri</div>
+            <h3 class="pres-title">Turnamen Bola Voli Kecamatan</h3>
+            <div class="pres-sub">Kejuaraan Antar Pelajar di SMAN 2 Pinggir</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Kategori Galeri -->
+      <div class="gal-filter-bar" id="galFilterBar">
+        <button type="button" class="gal-tab-btn active" onclick="pilihFilterGaleri_('SEMUA', this)">Semua</button>
+        <button type="button" class="gal-tab-btn" onclick="pilihFilterGaleri_('KEGIATAN', this)">Kegiatan</button>
+        <button type="button" class="gal-tab-btn" onclick="pilihFilterGaleri_('FASILITAS', this)">Fasilitas</button>
+        <button type="button" class="gal-tab-btn" onclick="pilihFilterGaleri_('PRESTASI', this)">Prestasi</button>
+      </div>
+
+      <div class="galeri-grid" id="gridGaleriWeb"></div>
+    </div>
+  </section>
+
   <!-- ================= 7. BERITA MADRASAH (LIVE FEED BLOGGER) ================= -->
-  <section class="content-sec alt-bg" id="berita">
+  <section class="content-sec" id="berita">
     <div class="container">
       <div class="sec-header">
         <div class="sec-kicker">Kabar Terkini</div>
@@ -1621,6 +2125,7 @@
         <div class="footer-links">
           <a href="#profil">Profil</a>
           <a href="#keunggulan">Program</a>
+          <a href="#galeri">Galeri</a>
           <a href="#berita">Berita</a>
           <a href="spmb.html">SPMB / PMBM</a>
           <a href="https://syahsubakti.github.io/portal-terpadu-mts-ittifaq/" target="_blank" rel="noopener noreferrer">Portal Terpadu</a>
@@ -1655,6 +2160,26 @@
       </div>
     </div>
   </div>
+
+  <!-- ================= MODAL LIGHTBOX GALERI ================= -->
+  <div class="modal-backdrop" id="modalLightboxGaleri" onclick="if(event.target===this) tutupLightboxGaleri_()">
+    <div class="lb-card">
+      <div class="lb-stage">
+        <button type="button" class="mr-close" onclick="tutupLightboxGaleri_()" aria-label="Tutup">&times;</button>
+        <button type="button" class="lb-nav-btn prev" onclick="geserLightbox_(-1)" aria-label="Foto Sebelumnya">&lsaquo;</button>
+        <img id="lbImg" src="" alt="" style="display:none;" />
+        <div id="lbArtFallback" style="font-size:74px;opacity:0.4;display:none;">🏫</div>
+        <button type="button" class="lb-nav-btn next" onclick="geserLightbox_(1)" aria-label="Foto Berikutnya">&rsaquo;</button>
+      </div>
+      <div class="lb-caption">
+        <span class="gal-kat-badge gk-kegiatan" id="lbKat">KEGIATAN</span>
+        <h3 id="lbJudul">-</h3>
+        <p id="lbDesc">-</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-web" id="toastWeb"></div>
 
   <script>
     const CONFIG_WEB = {
@@ -1779,10 +2304,180 @@
       }
     }
 
+    // ================= SALIN NPSN / NSM =================
+    let toastWebTimer = null;
+    function showToastWeb_(msg) {
+      const el = document.getElementById('toastWeb');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastWebTimer) clearTimeout(toastWebTimer);
+      toastWebTimer = setTimeout(function() { el.classList.remove('show'); }, 2600);
+    }
+
+    function salinTeksLegal_(teks, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(teks)
+          .then(function() { showToastWeb_(label + ' ' + teks + ' berhasil disalin.'); })
+          .catch(function() { showToastWeb_(label + ': ' + teks); });
+      } else {
+        showToastWeb_(label + ': ' + teks);
+      }
+    }
+
+    // ================= GALERI KEGIATAN, FASILITAS & PRESTASI =================
+    const GALERI_FALLBACK = [
+      {
+        kategori: 'KEGIATAN',
+        judul: 'Pembiasaan Shalat Dhuha & Tadarus',
+        ket: 'Pembinaan karakter islami rutin setiap pagi sebelum kegiatan belajar mengajar dimulai.',
+        gambar: '',
+        ikon: '🕌'
+      },
+      {
+        kategori: 'FASILITAS',
+        judul: 'Ruang Belajar & Asesmen CBT Digital',
+        ket: 'Lingkungan kelas kondusif dilengkapi ekosistem ujian CBT anti-curang dan absensi QR.',
+        gambar: '',
+        ikon: '💻'
+      },
+      {
+        kategori: 'PRESTASI',
+        judul: 'Podium Bola Voli Tingkat Kecamatan',
+        ket: 'Tim Putra B meraih Juara 2, serta Tim Putra A dan Tim Putri meraih Juara 3 di SMAN 2 Pinggir.',
+        gambar: '',
+        ikon: '🏆'
+      },
+      {
+        kategori: 'KEGIATAN',
+        judul: 'Praktikum Sains & Pembelajaran Aktif',
+        ket: 'Eksplorasi materi IPA dan pembelajaran berbasis Kurikulum Merdeka dan KBC Panca Cinta.',
+        gambar: '',
+        ikon: '🔬'
+      },
+      {
+        kategori: 'FASILITAS',
+        judul: 'Halaman & Lapangan Olahraga Madrasah',
+        ket: 'Sarana pembinaan ekstrakurikuler bola voli, upacara, Pramuka, dan kegiatan kebersamaan.',
+        gambar: '',
+        ikon: '🏐'
+      },
+      {
+        kategori: 'PRESTASI',
+        judul: 'Pendidik Tersertifikasi Google & Digital',
+        ket: 'Komitmen pendidik MTs Ittifaq Pinggir menghadirkan tata kelola madrasah yang modern dan transparan.',
+        gambar: '',
+        ikon: '🎓'
+      }
+    ];
+
+    let galeriMasterList = GALERI_FALLBACK.slice();
+    let galeriTampilList = [];
+    let filterGaleriAktif = 'SEMUA';
+    let lbIndexAktif = 0;
+    let galeriDariSheet = false;
+
+    function pilihFilterGaleri_(kat, btnEl) {
+      filterGaleriAktif = kat;
+      document.querySelectorAll('#galFilterBar .gal-tab-btn').forEach(function(b) { b.classList.remove('active'); });
+      if (btnEl) btnEl.classList.add('active');
+      renderGaleriWeb_();
+    }
+
+    function renderGaleriWeb_() {
+      const box = document.getElementById('gridGaleriWeb');
+      if (!box) return;
+      galeriTampilList = galeriMasterList.filter(function(item) {
+        if (filterGaleriAktif === 'SEMUA') return true;
+        return String(item.kategori || '').toUpperCase() === filterGaleriAktif;
+      });
+
+      if (!galeriTampilList.length) {
+        box.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:28px;color:#64748b;font-weight:700;">Belum ada dokumentasi pada kategori ini.</div>';
+        return;
+      }
+
+      box.innerHTML = galeriTampilList.map(function(item, idx) {
+        const katUp = String(item.kategori || 'KEGIATAN').toUpperCase();
+        const katCls = katUp === 'PRESTASI' ? 'gk-prestasi' : (katUp === 'FASILITAS' ? 'gk-fasilitas' : 'gk-kegiatan');
+        const mediaHtml = item.gambar
+          ? '<img class="gc-img" src="' + esc_(item.gambar) + '" alt="' + esc_(item.judul) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'" />'
+          : '<div class="gal-placeholder-art">' + esc_(item.ikon || '🏫') + '</div>';
+        return '<button type="button" class="gal-card" onclick="bukaLightboxGaleri_(' + idx + ')">'
+          + mediaHtml
+          + '<div class="gal-scrim"></div>'
+          + '<div class="gal-overlay">'
+          + '<div class="gal-top-row"><span class="gal-kat-badge ' + katCls + '">' + esc_(katUp) + '</span><span class="gal-zoom-ico">⤢</span></div>'
+          + '<div><h3 class="gal-title">' + esc_(item.judul) + '</h3><p class="gal-desc">' + esc_(item.ket || '') + '</p></div>'
+          + '</div></button>';
+      }).join('');
+    }
+
+    function bukaLightboxGaleri_(idx) {
+      if (!galeriTampilList.length) return;
+      lbIndexAktif = Math.max(0, Math.min(idx, galeriTampilList.length - 1));
+      tampilkanSlideLightbox_();
+      document.getElementById('modalLightboxGaleri').classList.add('open');
+      document.documentElement.classList.add('modal-open');
+    }
+
+    function tampilkanSlideLightbox_() {
+      const item = galeriTampilList[lbIndexAktif];
+      if (!item) return;
+      const img = document.getElementById('lbImg');
+      const fb  = document.getElementById('lbArtFallback');
+      if (item.gambar) {
+        img.src = item.gambar;
+        img.alt = item.judul || '';
+        img.style.display = 'block';
+        fb.style.display = 'none';
+      } else {
+        img.style.display = 'none';
+        fb.textContent = item.ikon || '🏫';
+        fb.style.display = 'block';
+      }
+      const katUp = String(item.kategori || 'KEGIATAN').toUpperCase();
+      const katEl = document.getElementById('lbKat');
+      katEl.textContent = katUp;
+      katEl.className = 'gal-kat-badge ' + (katUp === 'PRESTASI' ? 'gk-prestasi' : (katUp === 'FASILITAS' ? 'gk-fasilitas' : 'gk-kegiatan'));
+      document.getElementById('lbJudul').textContent = item.judul || '-';
+      document.getElementById('lbDesc').textContent  = item.ket || '-';
+    }
+
+    function geserLightbox_(delta) {
+      if (!galeriTampilList.length) return;
+      lbIndexAktif = (lbIndexAktif + delta + galeriTampilList.length) % galeriTampilList.length;
+      tampilkanSlideLightbox_();
+    }
+
+    function tutupLightboxGaleri_() {
+      const el = document.getElementById('modalLightboxGaleri');
+      if (el) el.classList.remove('open');
+      document.documentElement.classList.remove('modal-open');
+    }
+
+    function perkayaGaleriDariBerita_(items) {
+      if (galeriDariSheet || !Array.isArray(items) || !items.length) return;
+      const denganFoto = items.filter(function(b) { return Boolean(b && b.gambar); });
+      if (!denganFoto.length) return;
+      const gabungan = denganFoto.slice(0, 4).map(function(b) {
+        const jdl = String(b.judul || 'Kegiatan Madrasah');
+        const kat = /juara|prestasi|turnamen|lomba|piala|voli/i.test(jdl + ' ' + (b.kategori || '')) ? 'PRESTASI' : 'KEGIATAN';
+        return { kategori: kat, judul: jdl, ket: b.ringkas || ('Dokumentasi ' + (b.tanggal || '')), gambar: b.gambar, ikon: '📸' };
+      });
+      // Lengkapi dengan kartu fasilitas agar tab Fasilitas tetap terisi
+      GALERI_FALLBACK.filter(function(x) { return x.kategori === 'FASILITAS' || x.kategori === 'PRESTASI'; }).forEach(function(x) {
+        if (gabungan.length < 6) gabungan.push(x);
+      });
+      galeriMasterList = gabungan;
+      renderGaleriWeb_();
+    }
+
     function renderBeritaWeb_(items) {
       const box = document.getElementById('gridBeritaWeb');
       if (!box) return;
       daftarBeritaWeb = Array.isArray(items) ? items.slice(0, 8) : [];
+      perkayaGaleriDariBerita_(daftarBeritaWeb);
       if (!daftarBeritaWeb.length) {
         box.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;color:#64748b;font-weight:700;">Belum ada berita terbaru yang dipublikasikan.</div>';
         return;
@@ -1946,6 +2641,11 @@
           if (res && res.success && res.data) {
             if (Array.isArray(res.data.guru) && res.data.guru.length) renderDaftarGuru_(res.data.guru);
             if (res.data.spmb) terapkanInfoSpmb_(res.data.spmb);
+            if (Array.isArray(res.data.galeri) && res.data.galeri.length) {
+              galeriDariSheet = true;
+              galeriMasterList = res.data.galeri;
+              renderGaleriWeb_();
+            }
           }
         })
         .catch(function() {});
@@ -1954,12 +2654,17 @@
     document.addEventListener('keydown', function(ev) {
       if (ev.key === 'Escape') {
         tutupModalBerita_();
+        tutupLightboxGaleri_();
         tutupMobileMenu_();
+      } else if (document.getElementById('modalLightboxGaleri').classList.contains('open')) {
+        if (ev.key === 'ArrowRight') geserLightbox_(1);
+        else if (ev.key === 'ArrowLeft') geserLightbox_(-1);
       }
     });
 
     document.getElementById('thnFooter').textContent = new Date().getFullYear();
     renderDaftarGuru_(GURU_FALLBACK);
+    renderGaleriWeb_();
     terapkanInfoSpmb_({ kuota: CONFIG_WEB.KUOTA_DEFAULT, terdaftar: 0, tahunAjaran: CONFIG_WEB.TA_DEFAULT, statusBuka: true, gelombang: 'Gelombang I' });
     muatDataDinamisWeb_();
   </script>
